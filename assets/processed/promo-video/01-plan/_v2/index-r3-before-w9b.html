@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Bookself 소개 영상 r3</title>
+<!--
+  r3 (2부 · 2026-12-01) — 설계 ux-plan-landing-b-r3-20261130.md 2장 · 자막 W5 ux-copy-landing-b-r3-20261201.md 14-3.
+  시각은 이 파일에 숫자로 적지 않는다: data-anim="이름@표시id[+초][/길이[x반복]]" 의 표시id = 01-plan/timeline.json marks 의 id.
+  boot() 가 그것을 CSS animation(지연 = 영상 절대 시각)으로 바꾸고, 장면 구간 · 배경 · 자막 · 꼬리표 · 끝 카드 글도 timeline 에서 만든다.
+  캡처: 02-assets/captures-r3/ — 휴대폰 안은 2x(750 → 480 = 0.64배) · 돋보기 · 탭 띠 · 메모 스크롤은 3x(≤ 0.86배). 모든 확대는 1.0 이하.
+  화면 안 좌표(data-*)는 휴대폰 화면 480×1040 px — 캡처 2x 좌표 × 0.64.
+  timeline 읽기: render-r3.mjs 가 window.TIMELINE 을 미리 넣음 → 없으면 ../01-plan/timeline.json 을 fetch(로컬 서버로 열 때).
+  주소 옵션: ?guides=1 (릴스 안전 영역) · ?t=12.5 (그 시각에 멈춰 보기) · ?placeholders=1 (캡처 대신 회색 자리)
+-->
+<link rel="stylesheet" href="style-r3.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ───────── S1 훅 · 서점 ───────── -->
+  <section class="scene" data-scene="S1">
+    <div class="push">
+      <div class="abs" style="inset:0" data-anim="blurBack@s1-blur/0.8">
+        <img class="abs" src="../02-assets/svg/bookstore-shelf.svg" style="left:0;top:200px;width:1080px" alt="">
+        <!-- 뽑히는 책등 + 잡는 손 (0.10 들어옴 · 0.55 위로 240 · 1.05 든 책으로 바뀜) -->
+        <div class="abs" style="left:0;top:0;width:1080px;height:1920px" data-anim="pullUp@s1-pull/0.5,hide@s1-grip-hide">
+          <img class="abs" src="../02-assets/svg/red-book-spine.svg" style="left:473px;top:720px;width:80px" alt="">
+          <div class="abs grip" data-anim="gripIn@s1-hand-in/0.45">
+            <img src="../02-assets/svg/hand-back.svg" alt=""><div class="sleeve-ext"></div><img src="../02-assets/svg/hand-thumb.svg" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 손에 든 빨간 책 — 손바닥(뒤) · 표지 · 엄지(앞) · 표지는 가로로 펼쳐지며(scaleX .2 → 1) 정면 -->
+    <div class="held">
+      <div class="hand" data-anim="show@s1-turn,heldHand@s1-turn/0.5"><img src="../02-assets/svg/hand-back.svg" alt=""><div class="sleeve-ext"></div></div>
+      <img class="held-cover" src="../02-assets/svg/red-book-cover.svg" alt="" data-anim="turnIn@s1-turn/0.5">
+      <img class="hand" src="../02-assets/svg/hand-thumb.svg" alt="" data-anim="show@s1-turn,heldHand@s1-turn/0.5">
+    </div>
+    <div class="bubble" style="left:690px;top:470px" data-anim="grow@s1-q/0.35">?</div>
+  </section>
+
+  <!-- ───────── S2a 같은 책 두 권 ───────── -->
+  <section class="scene" data-scene="S2a">
+    <img class="abs book-shadow" src="../02-assets/svg/red-book-cover.svg" style="left:118px;top:560px;width:380px" alt="" data-anim="fromLeft@s2a-left/0.5">
+    <img class="abs book-shadow" src="../02-assets/svg/red-book-cover.svg" style="left:546px;top:560px;width:380px" alt="" data-anim="fromRight@s2a-right/0.5">
+    <!-- ×2 도장: 1.6배(384)로 그려 두고 0.625 로 내려앉음 — 확대 없음 -->
+    <img class="abs" src="../02-assets/svg-r3/stamp-x2.svg" style="left:640px;top:380px;width:384px" alt="" data-anim="stamp@s2a-stamp/0.22">
+  </section>
+
+  <!-- ───────── S2b 빌린 책 ───────── -->
+  <section class="scene" data-scene="S2b">
+    <img class="abs" src="../02-assets/svg-r3/shelf-gap.svg" style="left:66px;top:640px;width:900px" alt="">
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <defs><mask id="trailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+        <path d="M547 790 C 600 640 760 720 850 640 S 980 520 1100 560" fill="none" stroke="#fff" stroke-width="40" pathLength="1" stroke-dasharray="1" data-anim="draw@s2b-fly+0.15/1.35"/>
+      </mask></defs>
+      <path d="M547 790 C 600 640 760 720 850 640 S 980 520 1100 560" fill="none" stroke="#8C8273" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 26" mask="url(#trailMask)"/>
+    </svg>
+    <img class="abs flyer" src="../02-assets/svg/red-book-spine.svg" alt="" data-anim="fly@s2b-fly/1.5">
+    <div class="pill" style="left:390px;top:690px" data-label="V3-T4" data-anim="grow@s2b-tag/0.35"></div>
+  </section>
+
+  <!-- ───────── S2c 흩어진 메모 ───────── -->
+  <section class="scene" data-scene="S2c">
+    <img class="abs" src="../02-assets/svg-r3/slip-memo.svg"  style="left:366px;top:600px;width:300px" alt="" data-anim="scatterA@s2c-scatter/0.7">
+    <img class="abs" src="../02-assets/svg-r3/slip-sheet.svg" style="left:366px;top:600px;width:300px" alt="" data-anim="scatterB@s2c-scatter+0.15/0.7">
+    <img class="abs" src="../02-assets/svg-r3/slip-photo.svg" style="left:366px;top:600px;width:300px" alt="" data-anim="scatterC@s2c-scatter+0.3/0.7">
+    <div class="bubble" style="left:441px;top:690px" data-anim="grow@s2c-q/0.35">?</div>
+  </section>
+
+  <!-- ───────── S3 그래서 만들었어요 — 책장 → 앱 아이콘 접힘 ───────── -->
+  <section class="scene" data-scene="S3">
+    <div class="abs" style="inset:0;background:var(--c-brand)" data-anim="bloom@s3-bloom/0.475"></div>
+    <!-- 128 격자 조각을 같은 상자(667 = 128 × 5.21)에 겹침 → 0.36 으로 접히면 240 아이콘 -->
+    <div class="abs" style="left:183px;top:330px;width:667px;height:667px" data-anim="fold@s3-fold/0.6">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/plate.svg" style="inset:0;width:667px" alt="" data-anim="grow@s3-fold/0.6">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/plank-wood.svg" style="inset:0;width:667px" alt="" data-anim="fadeIn@s3-bloom+0.3/0.3,fadeOut@s3-fold/0.6">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/plank.svg" style="inset:0;width:667px" alt="" data-anim="fadeIn@s3-fold/0.6">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/book-1.svg" style="inset:0;width:667px" alt="" data-anim="drop@s3-book-1/0.4">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/book-2.svg" style="inset:0;width:667px" alt="" data-anim="drop@s3-book-2/0.4">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/book-3.svg" style="inset:0;width:667px" alt="" data-anim="drop@s3-book-3/0.4">
+      <img class="abs" src="../02-assets/svg-r3/icon-fold/book-4.svg" style="inset:0;width:667px" alt="" data-anim="drop@s3-book-4/0.4">
+    </div>
+    <div class="abs" style="left:0;width:1032px;top:840px;text-align:center;font-size:110px;line-height:120px;font-weight:800;letter-spacing:-.03em;color:#fff" data-label="V3-T5" data-anim="riseFar@s3-word/0.5"></div>
+  </section>
+
+  <!-- ───────── S4 스캔 (배경만 — 휴대폰은 아래 #rig) ───────── -->
+  <section class="scene" data-scene="S4">
+    <img class="abs" src="../02-assets/svg-r3/sparkle.svg" style="left:190px;top:420px;width:72px" alt="" data-anim="sparkle@s4-sparkle/0.7">
+    <img class="abs" src="../02-assets/svg-r3/sparkle.svg" style="left:800px;top:350px;width:56px" alt="" data-anim="sparkle@s4-sparkle+0.12/0.7">
+    <img class="abs" src="../02-assets/svg-r3/sparkle.svg" style="left:820px;top:760px;width:64px" alt="" data-anim="sparkle@s4-sparkle+0.22/0.7">
+    <img class="abs" src="../02-assets/svg-r3/sparkle.svg" style="left:170px;top:840px;width:48px" alt="" data-anim="sparkle@s4-sparkle+0.3/0.7">
+  </section>
+
+  <!-- ───────── S5 서점 확인 + 한 줄 평 ───────── -->
+  <section class="scene" data-scene="S5">
+    <div class="push">
+      <img class="abs" src="../02-assets/svg/bookstore-shelf.svg" style="left:0;top:200px;width:1080px;filter:blur(4px)" alt="">
+      <!-- 다시 꽂히는 빨간 책 (흐린 책장 왼쪽 단 · 31.875) -->
+      <img class="abs" src="../02-assets/svg/red-book-spine.svg" style="left:142px;top:722px;width:78px;filter:blur(3px)" alt="" data-anim="shelveIn@s5-left-out+0.15/0.45">
+      <div class="abs" style="inset:0;background:var(--c-paper);opacity:.32"></div>
+    </div>
+    <!-- 왼손 + 빨간 책 (책 x 72 ~ 300 · y 900 ~ 1220 통째로 · 소매는 화면 아래로) → 31.875 왼쪽 아래로 나가며 흐린 책장에 다시 꽂힘 -->
+    <div class="abs" style="left:-65px;top:870px;width:395px" data-anim="leftIn@s5-left-in/0.6,leftOut@s5-left-out/0.5">
+      <img src="../02-assets/svg-r3/hand-left-red-book.svg" style="width:395px" alt="">
+    </div>
+  </section>
+
+  <!-- ───────── S6 · S7 (배경만) ───────── -->
+  <section class="scene" data-scene="S6"></section>
+  <section class="scene" data-scene="S7"></section>
+
+  <!-- ───────── 휴대폰 무리 S4 ~ S7 — 화면 720 기준(가까이 = 1.0) · #cam 이 timeline.camera 대로 멀리(0.667) ↔ 가까이 (W9 #1) ───────── -->
+  <div id="rig" data-anim="riseUp@s4-phone-in/0.7,fadeOut@s8-icon/0.3"
+       data-taps="s6-tap-read:360,686 s6-tap-like:135,674 s6-tap-save:359,1392">
+    <div id="cam">
+      <img class="hand-back" src="../02-assets/svg-r3/hand-phone-back.svg" alt="">
+      <div class="phone">
+        <div class="screen">
+          <!-- S4 스캔 -->
+          <img class="shot" data-cap="register--default" alt="" data-anim="swap@s4-phone-in/0.01">
+          <div class="scan-window">
+            <img class="abs" src="../02-assets/svg/book-back-barcode.svg" style="left:151.5px;top:-241.5px;width:432px" alt="" data-anim="riseIn@s4-book-in/0.6,fadeOut@s4-swap/0.15">
+            <img class="abs" src="../02-assets/svg-r3/scan-line.svg" style="left:0;top:0;width:720px" alt="" data-anim="fadeIn@s4-scan/0.1,scanPass@s4-scan/0.65x2,fadeOut@s4-detect/0.1">
+          </div>
+          <img class="abs" src="../02-assets/svg-r3/scan-frame-overlay.svg" style="left:0;top:0;width:720px" alt="" data-anim="fadeIn@s4-detect/0.12,fadeOut@s4-swap/0.15">
+          <img class="shot" data-cap="register--first-success" alt="" data-anim="swap@s4-swap">
+          <!-- S5 — 검색 「마음의 지도」 하나 (W9 #4 안 A) -->
+          <div class="shot" data-anim="swap@s5-results">
+            <img data-cap="search--maeum" alt="">
+            <svg class="ring" style="left:146px;top:452px" width="166" height="68" viewBox="0 0 166 68"><ellipse cx="83" cy="34" rx="78" ry="29" pathLength="1" stroke-dasharray="1" data-anim="draw@s5-circle/0.5"/></svg>
+          </div>
+          <!-- S6 -->
+          <img class="shot" data-cap="books--default" alt="" data-anim="swap@s6-tab-mine">
+          <img class="shot" data-cap="books--borrowed-tab" alt="" data-anim="swap@s6-tab-borrowed">
+          <img class="shot" data-cap="books--wish-tab" alt="" data-anim="swap@s6-tab-wish">
+          <img class="shot" data-cap="books--default--return-dialog" alt="" data-anim="swap@s6-dialog">
+          <img class="shot" data-cap="books--default--return-record-step" alt="" data-anim="swap@s6-record">
+          <div class="shot" data-anim="fadeIn@s6-tap-like/0.08">
+            <img data-cap="books--default--return-record-step-filled" alt="">
+            <!-- 타자: 한 줄 평 칸 글자를 흰 가림판이 덮고 있다가 12칸으로 걷힘 · 커서 · 「36자 남음」 -->
+            <div class="mask" style="left:55.5px;top:826.5px;width:312px;height:54px" data-anim="typeReveal@s6-type/1.6"></div>
+            <div class="caret" style="left:55.5px;top:834px" data-anim="caretMove@s6-type/1.6,caretBlink@s6-count/0.5x2,hide@s6-tap-save"></div>
+            <div class="mask" style="left:576px;top:957px;width:120px;height:39px" data-anim="fadeOut@s6-count/0.2"></div>
+          </div>
+          <div class="shot" data-anim="swap@s6-toast">
+            <img data-cap="books--default--return-toast-after-record" alt="">
+            <div class="hl" style="left:45px;top:1299px;width:252px;height:21px;opacity:.7" data-anim="underline@s6-toast+0.35/0.45"></div>
+          </div>
+          <!-- S7 메모: 머리 · 탭바 고정 + 가운데만 스크롤 (history--memos@full-3x · 0.64배) -->
+          <div class="shot" data-memos data-anim="swap@s7-memos"></div>
+          <img class="shot" data-cap="history--memo-search-results" alt="" data-anim="swap@s7-results">
+          <img class="shot" data-cap="history--default" alt="" data-anim="swap@s7-history">
+        </div>
+        <img class="frame" src="../02-assets/svg-r3/phone-frame.svg" alt="">
+      </div>
+      <div class="thumb" id="thumb">
+        <img src="../02-assets/svg-r3/hand-phone-thumb.svg" alt="">
+        <img src="../02-assets/svg-r3/hand-phone-thumb-press.svg" alt="" style="opacity:0">
+      </div>
+    </div>
+  </div>
+  <!-- 「예시 화면」 — 무대 왼쪽 아래 고정 꼬리표 (W9 #7) · 휴대폰이 보이는 동안 -->
+  <div class="example-tag" data-label="V3-T3" data-anim="fadeIn@s4-phone-in+0.5/0.3,fadeOut@s8-icon/0.3"></div>
+
+  <!-- ───────── 휴대폰 위 겹침 (돋보기 · 탭 띠 · 강조 · 왼손 검지) ───────── -->
+  <div id="over" class="abs" style="inset:0">
+    <!-- S5 돋보기: 검색 결과의 마음의 지도 행 (3x · 0.817배) — 행(무대 y 631 ~ 823) 바로 아래 -->
+    <div class="loupe" style="top:860px;padding:24px 0;transform-origin:50% -120px" data-anim="loupe@s5-loupe/0.45,fadeOut@s5-loupe-out/0.3">
+      <div class="crop" data-src="search--maeum@3x" data-rect="24,555,1077,345" style="width:880px"></div>
+      <div class="hl" style="left:238px;top:266px;width:453px;height:17px" data-anim="underline@s5-loupe-hl/0.45"></div>
+      <span class="tag" data-label="V3-T1"></span>
+    </div>
+    <!-- S5 끝: 작은 ×2 가 초록 줄로 지워짐 -->
+    <div class="abs" style="left:800px;top:272px;width:96px;height:96px" data-anim="grow@s5-x2-erase/0.25,fadeOut@s6-tab-mine/0.2">
+      <img class="abs" src="../02-assets/svg-r3/stamp-x2.svg" style="inset:0;width:96px" alt="">
+      <div class="abs" style="left:-6px;top:44px;width:108px;height:8px;border-radius:4px;background:var(--c-brand);transform-origin:0 50%" data-anim="underline@s5-x2-erase+0.1/0.35"></div>
+    </div>
+    <!-- S6 화면 A: 탭 띠 = 실제 탭 줄 (3x 크롭 · 0.782배 · 화면과 같이 바뀜) -->
+    <div class="tabband" data-anim="rise@s6-tab-mine/0.5,fadeOut@s6-dialog/0.28">
+      <div class="crop abs" data-src="books--default@3x" data-rect="0,140,1125,170" style="left:0;top:8px;width:880px"></div>
+      <div class="crop abs" data-src="books--borrowed-tab@3x" data-rect="0,140,1125,170" style="left:0;top:8px;width:880px" data-anim="fadeIn@s6-tab-borrowed/0.2"></div>
+      <div class="crop abs" data-src="books--wish-tab@3x" data-rect="0,140,1125,170" style="left:0;top:8px;width:880px" data-anim="fadeIn@s6-tab-wish/0.2"></div>
+    </div>
+    <!-- S7 돋보기: 첫 메모 결과 (3x · 0.853배) — 아래 끝 = 첫 카드와 둘째 카드 사이 틈 (무대 995) -->
+    <div class="loupe" style="top:550px;padding:24px 0;transform-origin:50% 30%" data-anim="loupe@s7-loupe/0.45,fadeOut@s7-loupe-out/0.3">
+      <div class="crop" data-src="history--memo-search-results@3x" data-rect="48,405,1032,465" style="width:880px"></div>
+      <span class="tag" data-label="V3-T2"></span>
+    </div>
+    <!-- S7 돋보기 2: 「2025년 14권」 책등 선반 (3x · 0.826배) — 아래 끝 = 「18 권」과 「소장 책 정가 합계」 사이 틈 (무대 571) -->
+    <div class="loupe" style="top:250px;padding:20px 0;transform-origin:50% 160%" data-anim="loupe@s7-loupe2/0.45,fadeOut@s8-icon/0.3">
+      <div class="crop" data-src="history--default@3x" data-rect="30,1190,1065,340" style="width:880px"></div>
+      <!-- 책등 자리(3x x 84 ~ 851 · 선반 윗면 y 1477)를 덮는 가림판이 14칸으로 걷힘 · 아래 끝 = 선반 윗면 (W9 #10) -->
+      <div class="mask" style="left:44px;top:130px;width:636px;height:127px;transform-origin:100% 50%" data-anim="spineReveal@s7-spines/1.6"></div>
+    </div>
+    <!-- S7 왼손 검지 — 「메모 찾기」 칸 (515, 418) 누름 -->
+    <div class="abs" style="left:-177px;top:294px;width:720px;height:300px" data-anim="fingerIn@s7-finger-in/0.4,fingerOut@s7-finger-out/0.35">
+      <img src="../02-assets/svg-r3/hand-point-left.svg" style="width:720px" alt="">
+    </div>
+    <div class="ripple" style="left:515px;top:418px" data-anim="ripple@s7-tap-search/0.4"></div>
+    <!-- 흩어졌던 조각 셋이 화면 밖에서 날아와 「메모 찾기」 칸(515, 418)으로 (S2c 콜백) -->
+    <img class="abs slip-in" src="../02-assets/svg-r3/slip-memo.svg"  style="left:-160px;top:260px" alt="" data-anim="suckA@s7-slips-in/0.4">
+    <img class="abs slip-in" src="../02-assets/svg-r3/slip-sheet.svg" style="left:1100px;top:120px" alt="" data-anim="suckB@s7-slips-in+0.05/0.4">
+    <img class="abs slip-in" src="../02-assets/svg-r3/slip-photo.svg" style="left:1100px;top:760px" alt="" data-anim="suckC@s7-slips-in+0.1/0.4">
+  </div>
+
+  <!-- ───────── S8 마무리 · 카카오 — 위계 88 / 64 / 44 / 36 (W9 #12) ───────── -->
+  <section class="scene" data-scene="S8">
+    <img class="end-icon" src="../02-assets/svg/app-icon.svg" alt="" data-anim="rise@s8-icon/0.5">
+    <img class="abs" src="../02-assets/svg-r3/sparkle.svg" style="left:590px;top:336px;width:64px" alt="" data-anim="sparkle@s8-sparkle/0.6">
+    <div class="end-word" data-end="wordmark" data-anim="rise@s8-word/0.5"></div>
+    <div class="end-slogan" data-end="slogan" data-anim="rise@s8-slogan/0.5"></div>
+    <div class="end-line" data-end="closing" data-anim="rise@s8-line/0.5"></div>
+    <div class="kakao" data-anim="rise@s8-kakao/0.5">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.6c-5.08 0-9.2 3.22-9.2 7.2 0 2.56 1.71 4.81 4.29 6.09l-.9 3.3c-.08.3.26.54.52.37l3.93-2.6c.44.04.9.06 1.36.06 5.08 0 9.2-3.22 9.2-7.2S17.08 3.6 12 3.6Z"/></svg>
+      <span data-end="kakaoLabel"></span>
+    </div>
+    <div class="end-url" data-end="url" data-anim="rise@s8-url/0.5"></div>
+    <div class="end-note" data-label="V3-T7" data-anim="fadeIn@s8-note/0.5"></div>
+  </section>
+
+  <div id="subs"></div>
+
+  <!-- 릴스 안전 영역 가이드 -->
+  <div id="guides">
+    <div class="shade" style="left:0;top:0;width:1080px;height:240px"></div>
+    <div class="shade" style="left:0;top:1500px;width:1080px;height:420px"></div>
+    <div class="shade" style="left:960px;top:240px;width:120px;height:1260px"></div>
+    <div class="shade" style="left:0;top:240px;width:72px;height:1260px;background:rgba(229,72,77,.1)"></div>
+    <div class="box" style="left:72px;top:240px;width:888px;height:1260px;border:3px dashed #E5484D"></div>
+    <div class="box" style="left:0;top:232px;width:1080px;height:1078px;border-top:2px dashed #2E6FD8;border-bottom:2px dashed #2E6FD8"></div>
+    <div class="box" style="left:72px;top:1352px;width:888px;height:128px;border:2px dashed #12A150"></div>
+    <div class="box" style="left:515px;top:0;width:2px;height:1920px;background:rgba(46,111,216,.35)"></div>
+    <span class="lbl" style="left:84px;top:200px;background:#E5484D">릴스 머리 · 위 240</span>
+    <span class="lbl" style="left:84px;top:1508px;background:#E5484D">릴스 설명 · 버튼 · 아래 420</span>
+    <span class="lbl" style="left:968px;top:250px;background:#E5484D;writing-mode:vertical-rl">세로 버튼 120</span>
+    <span class="lbl" style="left:84px;top:1316px;background:#12A150">자막 띠 1352 ~ 1480</span>
+    <span class="lbl" style="left:84px;top:244px;background:#2E6FD8">무대 232 ~ 1310</span>
+    <div class="hud" id="hud">t 0.000</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.has("guides")) document.body.classList.add("show-guides");
+  const CAP = "../02-assets/captures-r3/";
+  const DEF = { // 이름 → [기본 길이, 곡선, 채움]
+    sceneIn: [0.3, "linear", "both"], sceneOut: [0.001, "step-end", "forwards"], push: [3, "linear", "both"], hide: [0.001, "step-end", "forwards"],
+    fadeIn: [0.3, "var(--ease-enter)", "both"], fadeOut: [0.28, "var(--ease-exit)", "forwards"],
+    rise: [0.55, "var(--ease-enter)", "both"], riseFar: [0.5, "var(--ease-enter)", "both"], riseUp: [0.7, "var(--ease-enter)", "both"], riseIn: [0.6, "var(--ease-enter)", "both"],
+    swap: [0.25, "var(--ease-enter)", "both"], drop: [0.4, "cubic-bezier(.4,0,.6,1)", "both"],
+    fromLeft: [0.5, "var(--ease-enter)", "both"], fromRight: [0.5, "var(--ease-enter)", "both"],
+    grow: [0.35, "var(--ease-enter)", "both"], loupe: [0.45, "var(--ease-enter)", "both"], stamp: [0.22, "ease-in", "both"],
+    fold: [0.6, "cubic-bezier(.65,0,.35,1)", "both"], underline: [0.45, "var(--ease-enter)", "both"], 
+    draw: [0.5, "var(--ease-move)", "both"], ripple: [0.4, "var(--ease-enter)", "forwards"], scanPass: [0.65, "ease-in-out", "both"],
+    blurBack: [0.8, "var(--ease-move)", "both"], fly: [1.5, "var(--ease-move)", "both"], bloom: [0.475, "var(--ease-move)", "both"],
+    scatterA: [0.7, "var(--ease-enter)", "both"], scatterB: [0.7, "var(--ease-enter)", "both"], scatterC: [0.7, "var(--ease-enter)", "both"],
+    sparkle: [0.6, "var(--ease-enter)", "both"], gripIn: [0.45, "var(--ease-enter)", "both"], pullUp: [0.5, "cubic-bezier(.45,0,.55,1)", "both"],
+    heldHand: [0.5, "var(--ease-enter)", "both"], show: [0.001, "linear", "forwards"], turnIn: [0.5, "var(--ease-enter)", "both"],
+    leftIn: [0.6, "var(--ease-enter)", "both"], behind: [0.5, "var(--ease-move)", "forwards"], leftOut: [0.5, "var(--ease-move)", "forwards"], shelveIn: [0.45, "var(--ease-enter)", "both"],
+    typeReveal: [1.6, "steps(12, jump-start)", "both"], caretMove: [1.6, "steps(12, jump-start)", "both"], caretBlink: [0.5, "step-end", "forwards"],
+    spineReveal: [1.6, "steps(14, jump-start)", "both"], memoScroll: [1.2, "cubic-bezier(.45,0,.3,1)", "both"], memoTop: [0.3, "cubic-bezier(.35,0,.2,1)", "forwards"],
+    suckA: [0.4, "cubic-bezier(.5,0,.75,0)", "both"], suckB: [0.4, "cubic-bezier(.5,0,.75,0)", "both"], suckC: [0.4, "cubic-bezier(.5,0,.75,0)", "both"],
+    fingerIn: [0.4, "var(--ease-enter)", "both"], fingerOut: [0.35, "var(--ease-exit)", "forwards"],
+  };
+  const fmt = (x) => `${Math.round(x * 10000) / 10000}s`;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+
+  function boot(TL) {
+    const mark = Object.fromEntries(TL.marks.map((m) => [m.id, m]));
+    const at = (ref) => { // "표시id" · "표시id+0.2" · "12.5" (표시id 에 - 가 들어가므로 더하기만 씀)
+      const m = /^(.+?)(\+[\d.]+)?$/.exec(ref.trim()); if (!m) throw new Error("data-anim ref: " + ref);
+      const base = isNaN(+m[1]) ? mark[m[1]]?.t : +m[1];
+      if (base == null) throw new Error("timeline 에 없는 표시: " + m[1]);
+      return base + (m[2] ? +m[2] : 0);
+    };
+    const animOf = (spec) => spec.split(",").map((one) => {
+      const [name, rest] = one.trim().split("@"); const def = DEF[name]; if (!def) throw new Error("모르는 움직임: " + name);
+      const [ref, durS] = rest.split("/"); let dur = def[0], iter = 1;
+      if (durS) { const [d, n] = durS.split("x"); dur = +d; iter = n ? +n : 1; }
+      return `${name} ${fmt(dur)} ${def[1]} ${fmt(at(ref))} ${iter} ${def[2]}`;
+    }).join(", ");
+
+    // 글 (timeline labels · endCard)
+    const label = Object.fromEntries((TL.labels || []).map((l) => [l.id, l.text]));
+    document.querySelectorAll("[data-label]").forEach((el) => (el.textContent = label[el.dataset.label] ?? (() => { throw new Error("label 없음 " + el.dataset.label); })()));
+    const E = TL.endCard;
+    document.querySelectorAll("[data-end]").forEach((el) => {
+      const k = el.dataset.end;
+      if (k === "closing") el.innerHTML = E.closing.map((l) => esc(l).replace(esc(E.closingEmphasis), `<em><span class="band" data-anim="underline@s8-line-hl/0.45"></span>${esc(E.closingEmphasis)}</em>`)).join("<br>");
+      else el.textContent = E[k];
+    });
+
+    // 장면: 구간 · 배경 · 들어옴(0.3s) · 뒤 장면 숨김 · 배경 밀기
+    const scenes = TL.scenes;
+    document.querySelectorAll(".scene").forEach((el) => {
+      const s = scenes.find((x) => x.id === el.dataset.scene); if (!s) throw new Error("timeline 에 없는 장면 " + el.dataset.scene);
+      el.style.background = s.bg;
+      const next = scenes[scenes.indexOf(s) + 1];
+      const anims = s.t0 === 0 ? [] : [`sceneIn 0.3s linear ${fmt(s.t0)} 1 both`]; // 첫 장면은 0 프레임부터 다 보임
+      if (next) anims.push(`sceneOut 0.001s step-end ${fmt(next.t0 + 0.3)} 1 forwards`);
+      el.style.animation = anims.join(", ") || "none";
+      el.querySelectorAll(":scope > .push").forEach((p) => (p.style.animation = `push ${fmt(s.t1 - s.t0)} linear ${fmt(s.t0)} 1 both`));
+    });
+
+    // 캡처 (2x → 480) · ?placeholders=1 이면 회색 자리
+    const ph = params.has("placeholders");
+    document.querySelectorAll("img[data-cap]").forEach((img) => {
+      if (ph) { img.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1040"><rect width="480" height="1040" fill="#D5D3CE"/></svg>`); return; }
+      img.src = `${CAP}${img.dataset.cap}@mobile.png`;
+    });
+    // 크롭 (3x 원본 일부 → 정한 폭 · 배율 ≤ 1)
+    document.querySelectorAll(".crop[data-src]").forEach((el) => {
+      const [x, y, w, h] = el.dataset.rect.split(",").map(Number), W = parseFloat(el.style.width), k = W / w;
+      if (k > 1.0001) throw new Error("크롭 확대 금지 " + el.dataset.src + " " + k);
+      el.style.height = `${h * k}px`;
+      const img = new Image(); img.src = `${CAP}${el.dataset.src}.png`; img.alt = "";
+      img.style.cssText = `position:absolute;left:${-x * k}px;top:${-y * k}px;width:${1125 * k}px;max-width:none`;
+      el.appendChild(img);
+    });
+    // 메모 화면: 머리(0 ~ 345) · 탭바(2211 ~) 고정 + 가운데 스크롤 — history--memos@full-3x (1125 × 9381 · 0.4267배)
+    document.querySelectorAll("[data-memos]").forEach((el) => {
+      const k = 720 / 1125, H3 = 9381, head = 345, tab = 2211, tabH = 2436 - tab, src = `${CAP}history--memos@full-3x.png`;
+      const part = (top, h, imgTop, anim) => `<div style="position:absolute;left:0;top:${top * k}px;width:720px;height:${h * k}px;overflow:hidden;background:#fff">` +
+        `<img src="${src}" alt="" style="position:absolute;left:0;top:${imgTop * k}px;width:720px;max-width:none"${anim ? ` data-anim="${anim}"` : ""}></div>`;
+      el.innerHTML = part(head, tab - head, -head, "memoScroll@s7-scroll/0.7") + part(0, head, 0) + part(tab, tabH, -(H3 - tabH));
+    });
+
+    // 화면 교체 (W9 #3 · 랜딩 V11 d3 퇴장 / d5 등장 비율): 새 화면은 교체 시각 + 0.06 에 0.25s 등장,
+    // 그 전 화면들은 자기 다음의 첫 교체 시각에 0.15s 퇴장 → 두 화면이 겹치는 시간 0.09s
+    const shots = [...document.querySelectorAll(".screen > .shot")];
+    const startOf = (el) => { const m = /^(swap|fadeIn)@([^/,]+)/.exec(el.dataset.anim || ""); return m ? { kind: m[1], t: at(m[2]), ref: m[2] } : null; };
+    const info = shots.map(startOf);
+    shots.forEach((el, i) => {
+      const me = info[i]; if (!me) return;
+      if (me.kind === "swap" && !/\/0\.01/.test(el.dataset.anim)) el.dataset.anim = el.dataset.anim.replace(/^swap@([^/,]+)(\/[\d.]+)?/, "swap@$1+0.06/0.25");
+      const next = info.slice(i + 1).find((n) => n && n.kind === "swap" && n.t > me.t);
+      if (next) el.dataset.anim += `,fadeOut@${next.ref}/0.15`;
+    });
+    document.querySelectorAll("[data-anim]").forEach((el) => (el.style.animation = animOf(el.dataset.anim)));
+
+    // 자막 (W5 확정) · **강조** → <em> · \n → 두 줄
+    const subs = document.getElementById("subs");
+    TL.subtitles.forEach((s) => {
+      const d = document.createElement("div");
+      d.className = "sub" + (s.text.includes("\n") ? " two" : "");
+      d.dataset.id = s.id;
+      d.innerHTML = rich(s.text);
+      d.style.animation = `fadeIn 0.2s var(--ease-enter) ${fmt(s.t0)} 1 both, fadeOut 0.2s var(--ease-exit) ${fmt(s.t1 - 0.2)} 1 forwards`;
+      d.querySelectorAll("em").forEach((em) => { const b = document.createElement("span"); b.className = "band"; b.style.animation = `underline 0.45s var(--ease-enter) ${fmt(s.t0 + 0.2)} 1 both`; em.prepend(b); });
+      subs.appendChild(d);
+    });
+
+    // 엄지 탭 (WAAPI · 0 ~ 60초 한 줄 키프레임 → 렌더의 currentTime 이동과 같이 감)
+    const rig = document.getElementById("rig"), thumb = document.getElementById("thumb");
+    const D = TL.meta.duration, rest = TL.meta.hand.thumb.rest, sx = TL.meta.phone.screen.x, sy = TL.meta.phone.screen.y;
+    const taps = (rig.dataset.taps || "").trim().split(/\s+/).filter(Boolean).map((s) => { const [id, xy] = s.split(":"); const [x, y] = xy.split(",").map(Number); return { t: at(id), x: sx + x, y: sy + y }; });
+    const kf = [{ offset: 0, transform: "none" }];
+    taps.forEach(({ t, x, y }) => {
+      const tr = `translate(${x - rest[0]}px, ${y - rest[1]}px)`;
+      kf.push({ offset: (t - 0.28) / D, transform: "none", easing: "cubic-bezier(0,0,.15,1)" }, { offset: (t - 0.03) / D, transform: tr }, { offset: (t + 0.15) / D, transform: tr, easing: "cubic-bezier(.35,0,1,1)" }, { offset: (t + 0.45) / D, transform: "none" });
+      const r = document.createElement("div"); r.className = "ripple"; r.style.left = (x - sx) + "px"; r.style.top = (y - sy) + "px";
+      r.style.animation = `ripple 0.4s var(--ease-enter) ${fmt(t)} 1 forwards`; rig.querySelector(".screen").appendChild(r); // 누르기 전엔 안 보임
+    });
+    kf.push({ offset: 1, transform: "none" });
+    thumb.animate(kf, { duration: D * 1000, fill: "both" });
+
+    // 구도 (W9 #1): far = scale(.667) · near = translateY(ty) scale(1) · 움직임 0.6s · 0 ~ 60초 한 줄 키프레임
+    const cam = document.getElementById("cam"), MOVE = 0.6;
+    const pose = (m) => (m.to === "far" ? "translateY(0px) scale(0.667)" : `translateY(${m.ty}px) scale(1)`);
+    const moves = TL.camera.moves;
+    const ck = [{ offset: 0, transform: pose(moves[0]) }];
+    moves.slice(1).forEach((m, i) => {
+      ck.push({ offset: m.t / D, transform: pose(moves[i]), easing: "cubic-bezier(.45,0,.3,1)" }, { offset: (m.t + (m.dur ?? MOVE)) / D, transform: pose(m) });
+    });
+    ck.push({ offset: 1, transform: pose(moves.at(-1)) });
+    cam.animate(ck, { duration: D * 1000, fill: "both" });
+    const press = thumb.children[1], pk = [{ offset: 0, opacity: 0 }];
+    taps.forEach(({ t }) => pk.push({ offset: (t - 0.01) / D, opacity: 0 }, { offset: t / D, opacity: 1 }, { offset: (t + 0.12) / D, opacity: 1 }, { offset: (t + 0.13) / D, opacity: 0 }));
+    pk.push({ offset: 1, opacity: 0 });
+    press.animate(pk, { duration: D * 1000, fill: "both" });
+
+    window.__seekHud = (t) => { const s = scenes.filter((x) => x.t0 <= t + 1e-6).at(-1); document.getElementById("hud").textContent = `t ${t.toFixed(3)} · 박 ${(t / TL.meta.beat).toFixed(2)} · ${s.id} ${s.title}`; };
+    if (params.has("t")) { const t = +params.get("t"); document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; }); window.__seekHud(t); }
+  }
+
+  window.__ready = (async () => {
+    const TL = window.TIMELINE || (await fetch("../01-plan/timeline.json").then((r) => r.json()));
+    boot(TL);
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
+    const broken = [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src);
+    if (broken.length) throw new Error("이미지 못 읽음: " + broken.join(" · "));
+    return true;
+  })().catch((e) => { document.body.insertAdjacentHTML("afterbegin", `<pre style="position:fixed;z-index:999;color:#fff;background:#b00;padding:20px;font-size:24px;white-space:pre-wrap">${e}</pre>`); throw e; });
+})();
+</script>
+</body>
+</html>

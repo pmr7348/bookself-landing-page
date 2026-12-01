@@ -1,0 +1,405 @@
+/*
+ * ③ 펼친 책 r2 다듬기 4 (W2 r2 4-2 ~ 4-5 · W5 r2 B2-10 ~ 28 · 2026-11-19)
+ * 1024+ 왼쪽 쪽 = 이 장의 차례(세로 단계 목록) · 소유 탭(SEED ChipTabs) · 흐르는 쪽 3번 쪽 탭 · 쪽 넘김 되넘김 거울 방향(10-2 a1)
+ * 값은 SEED 토큰 · tokens-ext.css 기존 변수만 · 회전 0
+ * token-exception: B-E13 — 1px 괘선 · 누름 scale 0.99 / 0.98 · 컨테이너 조건 px 는 명세 Docs/visual-spec/landing-b.md 0장 한 줄로 등록 (W9 r2 #11)
+ * token-exception: B-E13 넓힘 (r3 · 명세 r3-0) — 한 줄 평 강조 띠 캡처 % 좌표 · 돋보기 쪽지 폭 배율 1.08 · 세로 자리 56% · 띠 mix-blend-mode multiply(B-E8 노랑)
+ */
+
+/* ── 쪽 넘김 잎 — 되넘김은 거울 방향 (a1) · 모바일 왼쪽 축 → 되넘김 오른쪽 축 ── */
+.leaf[data-dir="back"] {
+  transform-origin: right center;
+}
+
+/* ── 단계 제목 — 뜻 단위 줄(데이터 줄)이 통째로 넘어감 (B2-11 · 「사고 싶은 책을」 끊김 없음) ── */
+.titleLine {
+  display: inline-block;
+}
+
+/* ── 소유 탭 자리 (3단계 동안 예약 · 탭 장면 3칸에서만 보임 · 4-3) ── */
+.ownSlot {
+  display: grid;
+  justify-items: start;
+  gap: var(--seed-dimension-x1);
+  margin-top: var(--seed-dimension-x2);
+  opacity: 0;
+}
+.ownSlot[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ownSlot[data-on] {
+    transition: opacity var(--seed-duration-d3) var(--seed-timing-function-enter);
+  }
+}
+.ownTabs {
+  max-width: 100%;
+}
+/* 탭 줄은 글과 같은 왼쪽 선 · 누름 영역(위아래 x1)과 포커스 링이 잘리지 않게 */
+.ownTabs [role="tablist"] {
+  padding-inline: 0;
+  overflow: visible;
+}
+.ownTabs [role="tab"] {
+  position: relative;
+}
+/* 보이는 36 · 누름 44 (위아래 x1 넓힘) */
+.ownTabs [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1) * -1) 0;
+}
+.ownHint {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+/* W9 r2 가벼움 #9 — 1023 이하 고정 무대: 안내 줄을 빼고 예약 = 탭 높이 44(위 x2 + 탭 36 · 설계 4-3) · 흐르는 쪽 · 1024+ 는 안내 줄 유지 */
+@media (max-width: 1023px) {
+  .leaf .ownHint {
+    display: none;
+  }
+}
+
+/* ── 흐르는 쪽 — 글 · (1024+ 1번 쪽 웹캠) · (3번 쪽 탭 늘 켜짐) ── */
+.flowText {
+  display: grid;
+  gap: var(--seed-dimension-x4);
+}
+.flowText .ownSlot {
+  margin-top: 0;
+}
+
+/* ── 1024+ ── */
+@media (min-width: 1024px) {
+  div.leftPage {
+    gap: var(--seed-dimension-x4);
+  }
+  .leftPage .leaf {
+    display: grid;
+    gap: var(--seed-dimension-x4);
+  }
+  .leaf[data-dir="back"] {
+    transform-origin: left center; /* 왼쪽 쪽의 책등 = 오른쪽 끝 → 되넘김은 바깥쪽 */
+  }
+
+  /* 이 장의 차례 — 쪽 세로 가운데(빈 칸을 위아래로 나눔 · D4) */
+  .stepList {
+    margin-block: auto;
+  }
+  .stepList ol {
+    display: grid;
+  }
+
+  /* 번호 원 — 접힌 행은 선만 · 펼친 행은 먹으로 채움(채운 버튼 모양 아님) */
+  .no {
+    display: grid;
+    place-items: center;
+    width: var(--seed-dimension-x7);
+    height: var(--seed-dimension-x7);
+    border: 1px solid var(--seed-color-stroke-neutral-muted);
+    border-radius: var(--seed-radius-full);
+    font-size: var(--seed-font-size-t3);
+    line-height: 1;
+    font-weight: var(--seed-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 접힌 행 (button · 행 전체 · 높이 64) */
+  .row {
+    display: grid;
+    grid-template-columns: var(--seed-dimension-x7) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--seed-dimension-x3);
+    width: 100%;
+    min-height: var(--seed-dimension-x16);
+    padding: 0 var(--seed-dimension-x3);
+    border: 0;
+    border-radius: var(--seed-radius-r2);
+    background: transparent;
+    color: var(--seed-color-fg-neutral-muted);
+    font: inherit;
+    font-size: var(--seed-font-size-t6);
+    line-height: var(--seed-line-height-t6);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--seed-duration-color-transition) var(--seed-timing-function-easing),
+      scale var(--seed-duration-pressed-scale) var(--seed-timing-function-pressed-scale);
+  }
+  .rowTitle {
+    min-width: 0;
+  }
+  .chev {
+    font-size: var(--seed-font-size-t5);
+    line-height: 1;
+    color: var(--seed-color-fg-neutral-subtle);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover {
+      /* 종이 위 호버 = 투명 겹 (눌림 black-alpha-100 의 절반 · SEED 에 black-alpha-50 없음) — W9 r2 가벼움 */
+      background: color-mix(in srgb, var(--seed-color-palette-static-black-alpha-100) 50%, transparent);
+      color: var(--seed-color-fg-neutral);
+    }
+    .row:hover .chev {
+      translate: var(--seed-dimension-x0_5) 0;
+    }
+  }
+  .row:active {
+    background: var(--seed-color-bg-transparent-pressed);
+    scale: 0.99;
+  }
+  .row:focus-visible {
+    outline: var(--seed-dimension-x0_5) solid var(--seed-color-stroke-focus-ring);
+    outline-offset: calc(var(--seed-dimension-x0_5) * -1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chev {
+      transition: translate var(--seed-duration-d2) var(--seed-timing-function-easing);
+    }
+  }
+
+  /* 펼친 행 (지금 단계 · div · aria-current="step") — 왼쪽 장 색 줄 */
+  .rowNow {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--seed-dimension-x7) minmax(0, 1fr);
+    column-gap: var(--seed-dimension-x3);
+    padding: var(--seed-dimension-x4) var(--seed-dimension-x3) var(--seed-dimension-x5);
+  }
+  .rowNow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--seed-dimension-x3);
+    bottom: var(--seed-dimension-x3);
+    width: var(--seed-dimension-x0_5);
+    border-radius: var(--seed-radius-full);
+    background: var(--bl-spine-5);
+  }
+  .rowNow .no {
+    margin-top: var(--seed-dimension-x0_5);
+    border-color: var(--seed-color-fg-neutral);
+    background: var(--seed-color-fg-neutral);
+    color: var(--seed-color-fg-neutral-inverted);
+  }
+  .rowNow .leaf {
+    min-width: 0;
+  }
+
+  /* 1단계 웹캠 창 — 행 안쪽 × 0.8 · 16:10 */
+  .rowWebcam {
+    width: 100%;
+  }
+  .rowWebcam > div {
+    width: 80%;
+  }
+  .rowWebcam figcaption span {
+    white-space: nowrap;
+  }
+  figure.rowWebcam img,
+  figure.flowWebcam img {
+    aspect-ratio: 16 / 10;
+    object-position: top;
+  }
+}
+
+/* ── 장면 칸으로 이동(대출 카드 링크 · 단계 목록 · 해시) — 칸이 화면 가운데 선에 오게 ──
+ * 칸(45svh) 위를 화면 맨 위에 맞추면 가운데 선(50%)이 다음 칸에 걸려 한 칸 뒤 장면이 보였다 (#solution-3-borrowed → 다음 장면).
+ * 칸 가운데를 가운데 선에 맞춘다 — PinnedStage 의 활성 판정(rootMargin −50%)과 같은 기준 */
+:global(#ch-3) [data-i] {
+  scroll-margin-top: calc(50svh - var(--scene-h) / 2);
+}
+
+/* 1024+ 낮은 고정 무대(716 ~ 819) — 1단계 펼친 행(웹캠 포함)이 쪽 안에 들게: 접힌 행 48(누름 44 이상) · 웹캠 60% · 쪽 위아래 여백 줄임 */
+@media (min-width: 1024px) and (max-height: 819px) {
+  div.leftPage {
+    padding-top: var(--seed-dimension-x8);
+    padding-bottom: var(--seed-dimension-x10);
+  }
+  .row {
+    min-height: var(--seed-dimension-x12);
+  }
+  .rowNow {
+    padding-block: var(--seed-dimension-x3) var(--seed-dimension-x4);
+  }
+  .rowWebcam > div {
+    width: 60%;
+  }
+}
+
+/* ══ r3 (W4 r3 L2 · L4 · 명세 r3-3 · 2026-12-01) ══ */
+
+/* ── ③-2 장면 4 — 한 줄 평 강조 띠 (휴대폰 안 · 캡처 % 좌표 = register--already-registered 2x 실측 x 208 ~ 586 · y 474 ~ 495) ── */
+.phoneBar {
+  position: absolute;
+  left: 27.7%;
+  top: 29.2%;
+  width: 50.4%;
+  height: 1.3%;
+  border-radius: var(--seed-radius-r0_5);
+  background: var(--blb-highlight); /* token-exception: B-E8 */
+  mix-blend-mode: multiply; /* 글자는 먹 그대로 */
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-exit);
+}
+.phoneBar[data-on] {
+  opacity: 1;
+  transition: opacity var(--seed-duration-d5) var(--seed-timing-function-enter);
+}
+
+/* ── 돋보기 쪽지 — 종이 쪽지(떠 있음 s2 · r3 · 테두리 없음) · 꼬리표 → 크롭 · 크롭 안 같은 노랑 띠 ── */
+.slip {
+  display: grid;
+  gap: var(--seed-dimension-x1_5);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x2) var(--seed-dimension-x2_5);
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-bg-layer-default);
+  box-shadow: var(--seed-shadow-s2);
+  color: var(--seed-color-fg-neutral);
+}
+.slipTag {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-fg-neutral-muted);
+}
+/* W9 r3 1차 반영 — 크롭 = 표지 뺀 글 묶음만(3x 645 × 321 = 2x 430 × 214 · 앱 1x 215 × 107).
+   글자 크기(한 줄 평 앱 t4 14px): 360 무대 약 14.7 · 390 약 16 · 768 약 21 · 1440 약 19 · 흐르는 쪽 360×640 약 14.4px — 꼬리표 t3 13px 보다 큼 */
+.slipCrop {
+  position: relative;
+  aspect-ratio: 645 / 321;
+  border-radius: var(--seed-radius-r1);
+  overflow: hidden;
+  background: var(--seed-color-bg-layer-default);
+}
+.slipCrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 크롭 안 같은 줄 — 휴대폰 띠(2x x 208 ~ 586 · y 474 ~ 495)를 크롭 2x 158 · 290 기준으로: x 50 ~ 428 · y 184 ~ 205 / 430 × 214 */
+.slipBar {
+  position: absolute;
+  left: 11.6%;
+  top: 86%;
+  width: 87.9%;
+  height: 9.8%;
+  border-radius: var(--seed-radius-r0_5);
+  background: var(--blb-highlight); /* token-exception: B-E8 */
+  mix-blend-mode: multiply;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* 고정 무대 — 화면 상자 기준 · 폭 = 화면 × 1.08(틀 밖 양쪽 4%) · 세로 가운데 = 화면 56% · 받기 전엔 그리지 않음 */
+.slip[data-variant="stage"] {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  top: 56%;
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+/* 767 이하 — 휴대폰 화면이 약 200 ~ 230px 라 × 1.08 로는 한 줄 평이 14px 아래(약 13.2px) → × 1.2(틀 밖 양쪽 10%) */
+@media (max-width: 767px) {
+  .slip[data-variant="stage"] {
+    left: -10%;
+    width: 120%;
+  }
+}
+.slip[data-variant="stage"][data-ready] {
+  visibility: visible;
+}
+.slip[data-variant="stage"][data-ready][data-on] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* M3 — 화면 교체 뒤(지연 d3) 쪽지가 아래 x4 에서 d5 enter · 나갈 때 d3 exit */
+  .slip[data-variant="stage"] {
+    translate: 0 var(--seed-dimension-x4);
+    transition:
+      opacity var(--seed-duration-d3) var(--seed-timing-function-exit),
+      translate var(--seed-duration-d3) var(--seed-timing-function-exit);
+  }
+  .slip[data-variant="stage"][data-ready][data-on] {
+    translate: 0 0;
+    transition:
+      opacity var(--seed-duration-d5) var(--seed-timing-function-enter) var(--seed-duration-d3),
+      translate var(--seed-duration-d5) var(--seed-timing-function-enter) var(--seed-duration-d3);
+  }
+  /* 띠 둘이 같은 박자로 왼쪽에서 자람 — 처음 한 번만(data-grow) · d6 enter · 쪽지가 선 뒤 d2 */
+  .slip[data-grow]:not([data-on]) .slipBar,
+  .phoneBar[data-grow]:not([data-on]) {
+    scale: 0 1;
+  }
+  .slip[data-grow][data-on] .slipBar {
+    scale: 1 1;
+    transition: scale var(--seed-duration-d6) var(--seed-timing-function-enter) calc(var(--seed-duration-d3) + var(--seed-duration-d5) + var(--seed-duration-d2));
+  }
+  .phoneBar[data-grow][data-on] {
+    scale: 1 1;
+    transition:
+      opacity var(--seed-duration-d5) var(--seed-timing-function-enter),
+      scale var(--seed-duration-d6) var(--seed-timing-function-enter) calc(var(--seed-duration-d3) + var(--seed-duration-d5) + var(--seed-duration-d2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slip[data-variant="stage"],
+  .phoneBar {
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
+
+/* ── 흐르는 쪽 덧붙임 2 (2번 쪽 쪽지 · 3번 쪽 반쪽 휴대폰) — 웹캠 그림과 같은 틀 · 모든 폭 ── */
+.addendum {
+  display: grid;
+  justify-items: center;
+  gap: var(--seed-dimension-x2);
+  width: 100%;
+  margin: var(--seed-dimension-x2) 0 0; /* 휴대폰 → 덧붙임 x8 (쪽 간격 x6 + x2) */
+}
+/* 그림 폭만 줄임 — 캡션은 쪽 글 칸 전체(360 한 줄) */
+/* 쪽지 = 휴대폰 화면 폭 × 1.08 ≈ 휴대폰 틀 폭 */
+.addendum[data-kind="slip"] > .slip {
+  width: min(80%, calc(var(--seed-dimension-x16) * 4.5));
+}
+/* 반쪽 휴대폰 = 휴대폰 폭 × 0.9 */
+.addendum[data-kind="half"] > figure {
+  width: min(72%, calc(var(--seed-dimension-x16) * 4.05));
+}
+.addCaption {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  color: var(--seed-color-fg-neutral-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+/* W9 r3 가벼움 5 — 「예시 화면」 = 휴대폰 틀 아래 캡션과 같은 글자형(t3 · fg-neutral-muted · 테두리 없음). 문장과는 가운뎃점으로만 나눔 */
+.exampleTag {
+  white-space: nowrap;
+}
+.exampleTag::before {
+  content: "·";
+  content: "·" / "";
+  margin-right: var(--seed-dimension-x1); /* 앞은 문장 뒤 띄어쓰기 한 칸 */
+}
+@media (min-width: 768px) {
+  .slip {
+    gap: var(--seed-dimension-x2);
+    padding: var(--seed-dimension-x3);
+  }
+}
+/* 흐르는 쪽 머리 도착점 (solution-2-oneliner · 3-borrowed · 3-record · 3-wish · 4-memos) — 쪽 격자 밖 겹 */
+.flowAnchors {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+}

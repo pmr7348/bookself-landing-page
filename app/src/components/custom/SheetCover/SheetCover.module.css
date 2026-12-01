@@ -1,0 +1,48 @@
+/* 앞 화면은 두 화면 높이 동안 sticky — 두 번째 화면 동안 다음 판이 덮는다 (명세 2판 2-2) */
+.wrap {
+  position: relative;
+  height: calc(100svh + var(--lead, 100svh)); /* --lead = 잰 내용 높이 + x8 (SheetCover.tsx) */
+  --p: 0;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  opacity: calc(1 - var(--p) * var(--fade, 0.4)); /* 스크롤 진행 — 토큰 대상 아님 */
+}
+
+.wrap[data-tone="paper"],
+.sheet[data-tone="paper"] {
+  background: var(--bl-bg-paper); /* token-exception: E4 */
+}
+.wrap[data-tone="paper-deep"],
+.sheet[data-tone="paper-deep"] {
+  background: var(--bl-bg-paper-deep); /* token-exception: E4 */
+}
+.wrap[data-tone="night"],
+.sheet[data-tone="night"] {
+  background: var(--bl-bg-night); /* token-exception: E10 */
+  color: var(--seed-color-fg-neutral);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
+  padding-top: var(--seed-dimension-x6);
+  border-top-left-radius: var(--seed-radius-r6);
+  border-top-right-radius: var(--seed-radius-r6);
+}
+.sheet[data-round-bottom] {
+  border-bottom-left-radius: var(--seed-radius-r6);
+  border-bottom-right-radius: var(--seed-radius-r6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,164 @@
+/* 토큰 예외 — W4 승인 E1 ~ E9 (Docs/visual-spec/landing.md 0장 · _workspace/drafts/w4-proposal-landing-20261118.md 3장)
+   이 파일 밖에서는 #hex · 토큰 밖 px 를 쓰지 않는다. */
+
+/* token-exception: E1 — 서비스(book/src/styles/brand.css)와 같은 방식 · 같은 값. SEED 브랜드 변수 값만 덮어쓴다 */
+html:root[data-seed-color-mode] {
+  --seed-color-bg-brand-solid: #2e5e4e;
+  --seed-color-bg-brand-solid-pressed: #254c3f;
+  --seed-color-bg-brand-weak: #e6efeb;
+  --seed-color-bg-brand-weak-pressed: #d3e3dc;
+  --seed-color-fg-brand: #2e5e4e;
+  --seed-color-fg-brand-contrast: #1f4236;
+  --seed-color-stroke-brand-solid: #2e5e4e;
+  --seed-color-stroke-brand-weak: #a9c6ba;
+  /* 글꼴: Pretendard 를 SEED 글꼴 맨 앞에 (서비스와 같음) · 「Pretendard Landing」= 같은 Pretendard 를 랜딩 글자만 담아 자른 한 파일(첫 화면 2초 · 2026-11-19) — 없는 글자는 다음 조각 글꼴이 이어받음 */
+  --seed-font-family: "Pretendard Landing", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+}
+
+:root {
+  /* token-exception: E2 — 카카오 버튼 가이드 고정색 */
+  --bl-kakao-container: #fee500;
+  --bl-kakao-symbol: #000000;
+  --bl-kakao-label: rgba(0, 0, 0, 0.85);
+
+  /* token-exception: E3 — 책등 팔레트 (서비스 --op-spine-1~6) */
+  --bl-spine-1: #e5484d;
+  --bl-spine-2: #f5b83d;
+  --bl-spine-3: #f28c38;
+  --bl-spine-4: #2a2d31;
+  --bl-spine-5: #2e5e4e;
+  --bl-spine-6: #2e3866;
+
+  /* token-exception: E4 — 종이색 바탕 (PRD 9장) */
+  --bl-bg-paper: #f7f3ec;
+  --bl-bg-paper-deep: #efe8dc;
+
+
+  /* token-exception: E6 — 장 사이 · 최대 폭 · 장면 칸 높이 */
+  --bl-space-chapter: clamp(96px, 10vw, 128px); /* 3판: 상한 160 → 128 */
+  --bl-content-max: 1080px;
+  --bl-scene-phone: 60svh;
+  --bl-scene-problem: 80svh; /* 3판: ① 데스크톱 고정 무대 */
+
+  /* token-exception: E7 — 연출 시간 (곡선은 SEED enter-expressive) */
+  --bl-duration-long-1: 600ms;
+  --bl-duration-long-2: 900ms;
+  --bl-duration-long-3: 1200ms;
+
+  /* token-exception: E8 — 쌓임 층 */
+  --bl-z-chapter: 10;
+  --bl-z-floating: 30;
+  --bl-z-skip: 50;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --bl-scene-phone: 70svh;
+  }
+}
+
+/* ── 2판 (W4 v2 · 명세 2판 2-0) ───────────────────────────── */
+:root {
+  /* token-exception: E10 — 밤 바탕 = SEED 팔레트 별칭 (light-only 페이지에서 #0a2b24 · 계산 값으로 상속) */
+  --bl-bg-night: var(--seed-color-palette-green-1000);
+  /* 휴대폰 · 영상 틀 — 장 바탕과 상관없이 같은 색 (W9 UX v2 #3) */
+  --bl-device-frame: var(--seed-color-palette-gray-1000);
+  --bl-ring-gap: var(--seed-color-palette-static-white);
+
+  /* token-exception: E12 — 큰 문장 명조 (함렛 · OFL · 서브셋 자체 호스팅) */
+  --bl-font-family-display: "Bookself Display", "Noto Serif KR", "AppleMyungjo", serif;
+
+  /* token-exception: E12 부속 — 명조 큰 문장 자간 (3판: 폭 맞춤 E5′ 폐기 · 크기는 SEED t11 ~ t14) */
+  --bl-letter-spacing-serif: -0.01em;
+
+
+  /* token-exception: E8′ — 겹침 층 */
+  --bl-z-back: 0;
+  --bl-z-figure: 1;
+  --bl-z-device: 2;
+  --bl-z-text: 3;
+  --bl-z-label: 4;
+
+
+}
+
+/* token-exception: E11 — 밤 장(다크 하위 트리)에도 브랜드 값을 다시 덮어씀 · 밤 위 강조 글자 #a9c6ba */
+html:root [data-seed-color-mode="dark-only"] {
+  --seed-color-bg-brand-solid: #2e5e4e;
+  --seed-color-bg-brand-solid-pressed: #254c3f;
+  --seed-color-bg-brand-weak: #1f4236;
+  --seed-color-bg-brand-weak-pressed: #254c3f;
+  --seed-color-fg-brand: #a9c6ba;
+  --seed-color-fg-brand-contrast: #e6efeb;
+  --seed-color-stroke-brand-solid: #a9c6ba;
+  --seed-color-stroke-brand-weak: #2e5e4e;
+  --bl-ring-gap: var(--bl-bg-night);
+}
+
+/* 본문 글꼴 — Pretendard(OFL) 랜딩 글자 묶음 · 가변 굵기 400 ~ 800 · 만들기: assets/processed/fonts/make-pretendard-landing.mjs (문구를 바꾸면 다시 실행) */
+@font-face {
+  font-family: "Pretendard Landing";
+  src: url("/assets/fonts/pretendard-landing.woff2") format("woff2-variations"), url("/assets/fonts/pretendard-landing.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* token-exception: E12 — 서브셋 글꼴 (unicode-range 로 한글 · 라틴 나눔) */
+@font-face {
+  font-family: "Bookself Display";
+  src: url("/assets/fonts/hahmlet-display-ko-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF, U+00B7, U+2026;
+}
+@font-face {
+  font-family: "Bookself Display";
+  src: url("/assets/fonts/hahmlet-display-la-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: "Bookself Display";
+  src: url("/assets/fonts/hahmlet-display-ko-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF, U+00B7, U+2026;
+}
+@font-face {
+  font-family: "Bookself Display";
+  src: url("/assets/fonts/hahmlet-display-la-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+
+/* ── 시안 B (/b · W4 B 승인 2026-11-18 · Docs/visual-spec/landing-b.md 0장) ── */
+:root {
+  /* token-exception: B-E2 — 큰 문장 굵기 Pretendard 800 (SEED bold 다음 단계) */
+  --blb-weight-heavy: 800;
+  /* token-exception: B-E3 — 장 속표지 1024+ 큰 문장 64px (= x16) */
+  --blb-title-chapter: 64px;
+  /* token-exception: E6 확장 — ③ 펼친 책 하위 화면 칸 높이 (r3 14칸 = 630svh · 끝 여분 50svh) */
+  --blb-scene: 45svh;
+  /* token-exception: B-E1 — 표지 면 = 책등 남색(E3-6) · 책등 띠는 한 단계 진한 그늘 */
+  --blb-cover: var(--bl-spine-6);
+  --blb-cover-band: color-mix(in srgb, var(--bl-spine-6) 72%, var(--seed-color-palette-static-black));
+  /* token-exception: B-E8 — 형광 밑줄 = 책등 노랑(E3-2) 알파 · 종이 위 55% · 밤 위 40% */
+  --blb-highlight: color-mix(in srgb, var(--bl-spine-2) 55%, transparent);
+  /* token-exception: B-E9 (E9 쓰임 DOM 확장) — 종이 단면 · 스티커 다이컷 흰 테두리 */
+  --blb-paper-edge: #fbf6ec;
+}
+/* token-exception: B-E8 개정 (W4 r2 승인 2026-11-19) — 밤 바탕 형광 = 글자 아래 불투명 책등 노랑 밑줄 띠 (반투명은 남색 · 밤과 섞여 갈색) · 두께 360 x1 · 768+ x1_5 */
+html:root [data-seed-color-mode="dark-only"] {
+  --blb-highlight: var(--bl-spine-2);
+  --blb-highlight-bar-h: var(--seed-dimension-x1);
+}
+@media (min-width: 768px) {
+  html:root [data-seed-color-mode="dark-only"] {
+    --blb-highlight-bar-h: var(--seed-dimension-x1_5);
+  }
+}
+html:root [data-seed-color-mode="dark-only"] [data-seed-color-mode="light-only"] {
+  --blb-highlight: color-mix(in srgb, var(--bl-spine-2) 55%, transparent);
+}

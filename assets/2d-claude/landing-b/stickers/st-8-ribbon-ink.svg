@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 32" width="8" height="16" fill="none">
+<!-- ST-8 책갈피 리본 아이콘 ink 16×32 (표시 8×16) · 다이컷 없음 · 외곽선 없음 · 0° · 2톤(오른쪽 절반 그늘) · 장 머리 띠용. 앱은 이 모양을 mask 로 쓰고 색은 SEED 토큰으로 칠함(3장 = fg-brand) — W9 r2 #4 · 2026-11-20 -->
+<path d="M2 0H14Q16 0 16 2V31L8 24.5L0 31V2Q0 0 2 0Z" fill="#2a2d31"/><path d="M9 0H14Q16 0 16 2V31L9 25.3Z" fill="#000000" fill-opacity="0.16"/>
+</svg>

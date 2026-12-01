@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 192" fill="none">
+<!-- B-S06 외곽선 장 번호 2 · 밤 판(#1f4236) 위 #a9c6ba 22% ≈ 1.55:1 · 높이 192(데스크톱) / 128(모바일)에서 선 약 1.5px · aria-hidden · mask id bnum2n -->
+<defs><mask id="bnum2n" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="192"><path d="M30 60C30 38 46 26 62 26S94 38 94 60C94 86 70 106 30 166H96" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 60C30 38 46 26 62 26S94 38 94 60C94 86 70 106 30 166H96" stroke="#000000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><rect width="128" height="192" fill="#a9c6ba" fill-opacity="0.22" mask="url(#bnum2n)"/>
+</svg>

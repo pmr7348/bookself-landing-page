@@ -1,0 +1,62 @@
+{
+  "file": "02-assets/audio/soundtrack-r3.wav",
+  "made": "2026-11-30T16:56:30.008Z",
+  "format": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "bits": 24,
+    "samples": 2880000,
+    "seconds": 60
+  },
+  "ebur128": {
+    "I": -14,
+    "LRA": 5.6,
+    "TP": -1.9
+  },
+  "samplePeakDbfs": -2,
+  "clippedSamples": 0,
+  "limiterActivePct": 4.76,
+  "masterGainDb": 10.72,
+  "sfxOverMusicDb": {
+    "median": 3.2,
+    "p25": 0.5,
+    "p75": 11,
+    "note": "큐 시각부터 max(0.12, 길이 ≤ 0.6)s 효과음 RMS − 앞뒤 0.4s 음악 RMS",
+    "bySound": {
+      "swoosh": 2.7,
+      "bookOut": 6.3,
+      "tok": -0.9,
+      "pop": 13.1,
+      "pageTurn": -0.3,
+      "stamp": 20.8,
+      "paper": 1.5,
+      "riser": -0.3,
+      "bookIn": 16.8,
+      "kick": 16.7,
+      "scan": 3.1,
+      "beep": 13.1,
+      "chime": 8.6,
+      "noiseHit": 12.4,
+      "pen": 3.2,
+      "bell": 10,
+      "erase": 1.2,
+      "pluck": 12.8,
+      "tap": 3.3,
+      "key": 1.3,
+      "scroll": 6.3,
+      "sparkle": 9.5
+    }
+  },
+  "loudnorm": {
+    "input_i": "-14.04",
+    "input_tp": "-1.86",
+    "input_lra": "5.70",
+    "input_thresh": "-24.38",
+    "output_i": "-13.63",
+    "output_tp": "-1.50",
+    "output_lra": "5.30",
+    "output_thresh": "-23.86",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.37"
+  }
+}

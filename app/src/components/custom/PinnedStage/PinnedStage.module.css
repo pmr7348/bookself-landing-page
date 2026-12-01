@@ -1,0 +1,31 @@
+/* 무대는 장 표시 띠(x12) 아래에 붙는다 · 무대 높이 = 화면 − 띠 */
+.root {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: var(--seed-dimension-x12);
+  height: calc(100svh - var(--seed-dimension-x12));
+  overflow: hidden;
+}
+
+.cells {
+  margin-top: calc((100svh - var(--seed-dimension-x12)) * -1);
+}
+.cell {
+  height: var(--scene-h);
+  scroll-margin-top: 0;
+}
+
+/* 짧은 화면 — 무대 풀림 (장면을 차례로 쌓음) */
+.root[data-unpinned] .stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+/* 마지막 장면도 다른 장면만큼 머물게 — 끝 여분 (W9 UX v3 #6) */
+.tail {
+  height: 50svh;
+}

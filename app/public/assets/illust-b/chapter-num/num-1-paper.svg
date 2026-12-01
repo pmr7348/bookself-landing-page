@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 192" fill="none">
+<!-- B-S06 외곽선 장 번호 1 · 종이 깊은 판(#efe8dc) 위 #d9b98c ≈ 1.5:1 · 높이 192(데스크톱) / 128(모바일)에서 선 약 1.5px · aria-hidden · mask id bnum1p -->
+<defs><mask id="bnum1p" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="192"><path d="M40 52L66 30V166" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 52L66 30V166" stroke="#000000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><rect width="128" height="192" fill="#d9b98c" mask="url(#bnum1p)"/>
+</svg>

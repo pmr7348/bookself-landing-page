@@ -1,0 +1,937 @@
+{
+ "tag": "f",
+ "vps": {
+  "360x800": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      3
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      3
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      3
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      3
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      3
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      3
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      3
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      3
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      3
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "390x844": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      3
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      3
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      3
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      3
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      3
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      3
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      3
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      3
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      3
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "768x1024": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      2
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      2
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      2
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      2
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      2
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      2
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      2
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      2
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      2
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      2
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      2
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      2
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "1440x900": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      2
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      2
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      2
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      2
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      3
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      3
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      3
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      2
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      2
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "1366x657": {
+   "errors": [],
+   "pinned": false,
+   "stepDescLines": {
+    "flow1": 2,
+    "flow2": 2,
+    "flow3": 3,
+    "flow4": 2
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "360x640": {
+   "errors": [],
+   "pinned": false,
+   "stepDescLines": {
+    "flow1": 3,
+    "flow2": 3,
+    "flow3": 3,
+    "flow4": 3
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  }
+ },
+ "checks": {
+  "360x800": {
+   "persona": [
+    {
+     "id": "jimin",
+     "href": "#solution-1",
+     "hash": "#solution-1",
+     "focus": "step-title-0",
+     "flowTab": "",
+     "phone": "register--default",
+     "errors": 0
+    },
+    {
+     "id": "hyunwoo",
+     "href": "#solution-3-borrowed",
+     "hash": "#solution-3-borrowed",
+     "focus": "step-title-2",
+     "flowTab": "빌린 책",
+     "phone": "books--borrowed-tab",
+     "errors": 0
+    },
+    {
+     "id": "sua",
+     "href": "#solution-3-wish",
+     "hash": "#solution-3-wish",
+     "focus": "step-title-2",
+     "flowTab": "사고 싶은 책",
+     "phone": "books--wish-tab",
+     "errors": 0
+    }
+   ],
+   "hash#ch-3": {
+    "y": 5851,
+    "titleTop": 315,
+    "focus": "ch-3-title",
+    "tabs": "",
+    "phone": "register--default",
+    "errors": 0
+   },
+   "hash#solution-3-record": {
+    "y": 9806,
+    "titleTop": -3640,
+    "focus": "step-title-2",
+    "tabs": "빌린 책",
+    "phone": "books--default--return-record-step-filled",
+    "errors": 0
+   },
+   "hash#solution-2-oneliner": {
+    "y": 7646,
+    "titleTop": -1480,
+    "focus": "step-title-1",
+    "tabs": "",
+    "phone": "register--already-registered",
+    "errors": 0
+   },
+   "hash#solution-4-memos": {
+    "y": 10886,
+    "titleTop": -4720,
+    "focus": "step-title-3",
+    "tabs": "",
+    "phone": "history--memos",
+    "errors": 0
+   },
+   "toc": {
+    "tocOk": "clicked",
+    "titleTop": 315,
+    "focus": "ch-3-title"
+   },
+   "pageDown": [
+    "register--first-success / 단계 1 / 4",
+    "search--results / 단계 2 / 4",
+    "register--already-registered / 단계 2 / 4",
+    "books--book-manage / 단계 3 / 4",
+    "books--borrowed-tab / 단계 3 / 4",
+    "books--default--return-record-step-filled / 단계 3 / 4",
+    "history--default / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4",
+    "history--memos / 단계 4 / 4"
+   ],
+   "tabs": [
+    {
+     "i": 6,
+     "act": null,
+     "phone": "books--book-manage",
+     "tab": "",
+     "inert": true
+    },
+    {
+     "i": 7,
+     "act": null,
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    },
+    {
+     "i": 8,
+     "act": null,
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 9,
+     "act": null,
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 9,
+     "act": "빌린 책",
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 10,
+     "act": null,
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 10,
+     "act": "사고 싶은 책",
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책",
+     "inert": false
+    },
+    {
+     "i": 11,
+     "act": null,
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책",
+     "inert": false
+    },
+    {
+     "i": 11,
+     "act": "내 책",
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    },
+    {
+     "i": 12,
+     "act": null,
+     "phone": "history--default",
+     "tab": "",
+     "inert": false
+    },
+    {
+     "i": 7,
+     "act": null,
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    }
+   ],
+   "toCover": {
+    "y": 0,
+    "focus": "hero-title"
+   },
+   "errors": []
+  },
+  "1440x900": {
+   "persona": [
+    {
+     "id": "jimin",
+     "href": "#solution-1",
+     "hash": "#solution-1",
+     "focus": "step-title-0",
+     "flowTab": "",
+     "phone": "register--default",
+     "errors": 0
+    },
+    {
+     "id": "hyunwoo",
+     "href": "#solution-3-borrowed",
+     "hash": "#solution-3-borrowed",
+     "focus": "step-title-2",
+     "flowTab": "빌린 책",
+     "phone": "books--borrowed-tab",
+     "errors": 0
+    },
+    {
+     "id": "sua",
+     "href": "#solution-3-wish",
+     "hash": "#solution-3-wish",
+     "focus": "step-title-2",
+     "flowTab": "사고 싶은 책",
+     "phone": "books--wish-tab",
+     "errors": 0
+    }
+   ],
+   "hash#ch-3": {
+    "y": 6053,
+    "titleTop": 371,
+    "focus": "ch-3-title",
+    "tabs": "",
+    "phone": "register--default",
+    "errors": 0
+   },
+   "hash#solution-3-record": {
+    "y": 10576,
+    "titleTop": -4152,
+    "focus": "step-title-2",
+    "tabs": "빌린 책",
+    "phone": "books--default--return-record-step-filled",
+    "errors": 0
+   },
+   "hash#solution-2-oneliner": {
+    "y": 8146,
+    "titleTop": -1722,
+    "focus": "step-title-1",
+    "tabs": "",
+    "phone": "register--already-registered",
+    "errors": 0
+   },
+   "hash#solution-4-memos": {
+    "y": 11791,
+    "titleTop": -5367,
+    "focus": "step-title-3",
+    "tabs": "",
+    "phone": "history--memos",
+    "errors": 0
+   },
+   "toc": {
+    "tocOk": "clicked",
+    "titleTop": 371,
+    "focus": "ch-3-title"
+   },
+   "pageDown": [
+    "register--first-success / 1단계, 바코드를 비추면 끝",
+    "search--results / 2단계, 서점에서 바로 확인",
+    "register--already-registered / 2단계, 서점에서 바로 확인",
+    "books--book-manage / 3단계, 내 책 · 빌린 책 · 사고 싶은 책을 따로",
+    "books--borrowed-tab / 3단계, 내 책 · 빌린 책 · 사고 싶은 책을 따로",
+    "books--default--return-record-step-filled / 3단계, 내 책 · 빌린 책 · 사고 싶은 책을 따로",
+    "history--default / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장",
+    "history--memos / 4단계, 쌓이는 나만의 책장"
+   ],
+   "tabs": [
+    {
+     "i": 6,
+     "act": null,
+     "phone": "books--book-manage",
+     "tab": "",
+     "inert": true
+    },
+    {
+     "i": 7,
+     "act": null,
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    },
+    {
+     "i": 8,
+     "act": null,
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 9,
+     "act": null,
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 9,
+     "act": "빌린 책",
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 10,
+     "act": null,
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책",
+     "inert": false
+    },
+    {
+     "i": 10,
+     "act": "사고 싶은 책",
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책",
+     "inert": false
+    },
+    {
+     "i": 11,
+     "act": null,
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책",
+     "inert": false
+    },
+    {
+     "i": 11,
+     "act": "내 책",
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    },
+    {
+     "i": 12,
+     "act": null,
+     "phone": "history--default",
+     "tab": "",
+     "inert": false
+    },
+    {
+     "i": 7,
+     "act": null,
+     "phone": "books--default",
+     "tab": "내 책",
+     "inert": false
+    }
+   ],
+   "toCover": {
+    "y": 0,
+    "focus": "hero-title"
+   },
+   "errors": []
+  },
+  "360x640": {
+   "persona": [
+    {
+     "id": "jimin",
+     "href": "#solution-1",
+     "hash": "#solution-1",
+     "focus": "step-title-0",
+     "flowTab": "내 책",
+     "phone": "",
+     "errors": 0
+    },
+    {
+     "id": "hyunwoo",
+     "href": "#solution-3-borrowed",
+     "hash": "#solution-3-borrowed",
+     "focus": "step-title-2",
+     "flowTab": "빌린 책",
+     "phone": "",
+     "errors": 0
+    },
+    {
+     "id": "sua",
+     "href": "#solution-3-wish",
+     "hash": "#solution-3-wish",
+     "focus": "step-title-2",
+     "flowTab": "사고 싶은 책",
+     "phone": "",
+     "errors": 0
+    }
+   ],
+   "hash#ch-3": {
+    "y": 5579,
+    "titleTop": 315,
+    "focus": "ch-3-title",
+    "tabs": "내 책",
+    "phone": "",
+    "errors": 0
+   },
+   "hash#solution-3-record": {
+    "y": 7905,
+    "titleTop": -2011,
+    "focus": "step-title-2",
+    "tabs": "빌린 책",
+    "phone": "",
+    "errors": 0
+   },
+   "hash#solution-2-oneliner": {
+    "y": 6913,
+    "titleTop": -1019,
+    "focus": "step-title-1",
+    "tabs": "내 책",
+    "phone": "",
+    "errors": 0
+   },
+   "hash#solution-4-memos": {
+    "y": 9092,
+    "titleTop": -3198,
+    "focus": "step-title-3",
+    "tabs": "내 책",
+    "phone": "",
+    "errors": 0
+   },
+   "toc": {
+    "tocOk": "clicked",
+    "titleTop": 315,
+    "focus": "ch-3-title"
+   },
+   "toCover": {
+    "y": 0,
+    "focus": "hero-title"
+   },
+   "errors": []
+  },
+  "reduced": {
+   "errors": []
+  }
+ }
+}

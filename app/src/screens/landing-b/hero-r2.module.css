@@ -1,0 +1,909 @@
+/* 히어로 r2 — 닫힌 표지 · 펼친 면 · 차례 (W2 r2 7장) + 1장 끝 (W2 r2 8장) · 각성 님 승인 2026-11-19 (W4 r2 「추가 승인」)
+   값은 SEED 토큰 · tokens-ext.css 기존 변수(E3 · E4 · E10 · E12 · B-E1 · B-E2 · B-E7 · B-E9)만. #hex 없음.
+   DOM 회전 0 — 표지 넘김 · 면지 펼침은 scaleX, 나머지 움직임은 translate · scale · opacity 뿐.
+   책상 · 경첩 홈 · 그림 창 · 거터 · 책등 면 · 선반 = SEED static-black / white-alpha (W2 r2 12장 · E10 쓰임 확장).
+   token-exception: B-E13 — 1px 괘선 · 누름 scale 0.99 / 0.98 · 컨테이너 조건 px 는 명세 Docs/visual-spec/landing-b.md 0장 한 줄로 등록 (W9 r2 #11)
+ */
+
+/* ── 무대 (V1 · sticky 200svh) ── */
+.stage {
+  --p: 0;
+  --fold: clamp(0, calc((var(--p) - 0.15) / 0.45), 1);
+  --spread: 0;
+  --hint-closed: clamp(0, calc(1 - var(--p) / 0.15), 1);
+  --hint-open: clamp(0, calc((var(--p) - 0.45) / 0.15), 1);
+  --board: var(--seed-dimension-x2);
+  /* 고정 부분 156 = 위 x6 + 아래 x6 + 카카오 위 x6 + 카카오 52 + x3 + 안내 20 */
+  --cover-fixed: calc(var(--seed-dimension-x6) * 3 + var(--seed-dimension-x3) + var(--seed-dimension-x13) + var(--seed-dimension-x5));
+  --cover-w: min(
+    calc((100vw - var(--seed-dimension-spacing-x-global-gutter) * 2) * 0.9),
+    calc(var(--seed-dimension-x16) * 7),
+    calc((100svh - var(--cover-fixed)) / 1.42)
+  );
+  position: relative;
+  height: 200svh;
+  background: var(--bl-bg-night); /* token-exception: E10 */
+  color: var(--seed-color-fg-neutral);
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.bundle {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+}
+/* 책상 — 표지 바닥선 = 책상 모서리 · 화면 끝까지 가는 바탕의 두 번째 톤 · 정지 (7-2) */
+.bundle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--cover-w) * 1.42);
+  left: 50%;
+  width: 100vw;
+  height: 100svh;
+  translate: -50% calc(var(--board) * var(--spread));
+  border-top: 1px solid var(--seed-color-palette-static-white-alpha-100);
+  background: var(--seed-color-palette-static-white-alpha-50);
+  pointer-events: none;
+}
+
+.book {
+  position: relative;
+  width: var(--cover-w);
+  aspect-ratio: 1 / 1.42;
+  translate: calc(var(--spread) * var(--cover-w) / 2) 0;
+}
+
+/* ── 닫힌 표지 (7-2) ── */
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--seed-radius-r0_5) var(--seed-radius-r2) var(--seed-radius-r2) var(--seed-radius-r0_5);
+  background-color: var(--blb-cover); /* token-exception: B-E1 */
+  /* 경첩 홈 — 책등 띠 x2 오른쪽 x3 에 눌린 홈(어두운 선 + 밝은 선) · 천 결 타일 8 (B-S01′) */
+  background-image:
+    linear-gradient(
+      to right,
+      transparent var(--seed-dimension-x5),
+      var(--seed-color-palette-static-black-alpha-400) var(--seed-dimension-x5) calc(var(--seed-dimension-x5) + 1px),
+      var(--seed-color-palette-static-white-alpha-100) calc(var(--seed-dimension-x5) + 1px) calc(var(--seed-dimension-x5) + 2px),
+      transparent calc(var(--seed-dimension-x5) + 2px)
+    ),
+    url("/assets/illust-b/cover-cloth.svg");
+  background-size: auto, var(--seed-dimension-x2) var(--seed-dimension-x2);
+  background-repeat: no-repeat, repeat;
+  /* 판 두께 — 오른쪽 · 아래 안쪽 x0_5 남색 그늘 + 표지 그림자 s3 1종 (D6) */
+  box-shadow:
+    inset calc(var(--seed-dimension-x0_5) * -1) calc(var(--seed-dimension-x0_5) * -1) 0 0 var(--blb-cover-band),
+    var(--seed-shadow-s3); /* token-exception: B-E1 · B-E7 — 표지에만 */
+  transform-origin: left center;
+  scale: calc(1 - var(--fold)) 1;
+  color: var(--bl-bg-paper); /* token-exception: E4 — 남색 위 종이색 글자 약 10 : 1 */
+}
+/* 책등 띠 x2 */
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-r0_5) 0 0 var(--seed-radius-r0_5);
+  background: var(--blb-cover-band); /* token-exception: B-E1 */
+  box-shadow: 1px 0 0 var(--seed-color-palette-static-black-alpha-200);
+}
+.frontInner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x4);
+  padding: var(--seed-dimension-x6) var(--seed-dimension-x6) var(--seed-dimension-x5) calc(var(--seed-dimension-x6) + var(--seed-dimension-x2));
+  container-type: inline-size; /* W9 r2 #3 — 큰 문장 크기를 화면 폭이 아니라 표지 폭에 묶음 */
+}
+/* 머리말 — 불투명 종이색 · medium (흐림이 아니라 크기로 위계) */
+.kicker {
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-weight: var(--seed-font-weight-medium);
+}
+/* 그림 창 — 눌린 창: 안쪽 1px 어두운 선 + 한 줄 떨어진 바깥 1px 밝은 선 */
+.art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  flex: 0 1 auto;
+  min-height: 0;
+  border-radius: var(--seed-radius-r2);
+  outline: 1px solid var(--seed-color-palette-static-white-alpha-100);
+  outline-offset: 1px;
+  background: var(--blb-cover-band); /* 그림이 없을 때도 같은 비율 판 (D10) */
+  overflow: hidden;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--seed-color-palette-static-black-alpha-400);
+  pointer-events: none;
+}
+.title {
+  font-size: var(--seed-font-size-t13);
+  line-height: 1.2; /* r2 — 노랑 밑줄 띠 자리 (W2 r2 1-2) */
+  font-weight: var(--blb-weight-heavy); /* token-exception: B-E2 */
+  letter-spacing: -0.02em;
+}
+.title:focus {
+  outline: none;
+}
+/* W9 r2 #3 — 줄(뜻 단위)은 통째로: 「집에 있던가?」가 한 덩어리 (1366×657 「집에 / 있던가?」 3줄 방지) */
+.title > span {
+  white-space: nowrap;
+}
+/* 아래 줄 — 출판사 Bookself 왼쪽 · 권 표시 Vol.01 오른쪽 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  margin-top: auto;
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-bold);
+}
+.brand > img {
+  border-radius: var(--seed-radius-r1_5);
+}
+.vol {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  margin-left: auto;
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.vol::before {
+  content: "";
+  width: 1px;
+  height: var(--seed-dimension-x3);
+  background: currentColor;
+  opacity: 0.4;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--seed-color-palette-static-black);
+  opacity: calc(var(--fold) * 0.35); /* B-E8 그늘 막 */
+  pointer-events: none;
+}
+.frontBtn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: scale var(--seed-duration-pressed-scale) var(--seed-timing-function-pressed-scale);
+}
+.frontBtn:active {
+  scale: 0.99;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .front:not([inert]) {
+    transition: translate var(--seed-duration-d3) var(--seed-timing-function-enter);
+  }
+  .stage:not([data-open]) .front:has(.frontBtn:hover) {
+    translate: 0 calc(var(--seed-dimension-x1) * -1);
+  }
+}
+
+/* ── 차례 쪽 (오른쪽 쪽 · 표지 아래 처음부터 깔려 있음 · 7-3-2) ── */
+.toc {
+  --cap: calc(var(--seed-dimension-x16) * 1.75);
+  --sw: var(--seed-dimension-x12);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--seed-dimension-x6);
+  border-radius: 0 var(--seed-radius-r2) var(--seed-radius-r2) 0;
+  background: var(--bl-bg-paper); /* token-exception: E4 */
+  color: var(--seed-color-fg-neutral);
+}
+.tocTitle {
+  flex: none;
+  padding-bottom: var(--seed-dimension-x2);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+  font-family: var(--bl-font-family-display); /* token-exception: E12 — 명조 700 「차례」 */
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-bold);
+}
+.tocList {
+  flex: none;
+  margin-top: var(--seed-dimension-x2);
+}
+.tocRow {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  margin-inline: calc(var(--seed-dimension-x2) * -1);
+  padding-inline: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-r1);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--seed-duration-color-transition) var(--seed-timing-function-easing);
+}
+.tocLine {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+/* 「1장」 + 공백 + 「문제」 — 한 줄 안 글 흐름(공백이 살아 「1장 문제」로 읽힘 · B2-53) */
+.tocText {
+  flex: none;
+  white-space: nowrap;
+}
+.tocNo {
+  display: inline-block;
+  width: calc(var(--seed-dimension-x10) - var(--seed-dimension-x1));
+  font-size: var(--seed-font-size-t3);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-fg-neutral-muted);
+}
+.tocName {
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-weight: var(--seed-font-weight-bold);
+}
+/* 점선 리더 — 글자 아랫선에 맞춤 */
+.tocLeader {
+  flex: 1;
+  min-width: var(--seed-dimension-x4);
+  margin-inline: var(--seed-dimension-x2);
+  border-bottom: 1px dotted var(--seed-color-stroke-neutral-muted);
+}
+.tocPageNo {
+  flex: none;
+  min-width: var(--seed-dimension-x5);
+  text-align: right;
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-variant-numeric: tabular-nums;
+}
+.tocRow:active {
+  background: var(--seed-color-bg-transparent-pressed);
+  scale: 0.99;
+}
+.tocRow:focus-visible {
+  outline-offset: -2px;
+}
+
+/* 책등 선반 — 포인터 전용(aria-hidden · tabIndex -1) · 목록 아래 · 쪽 아래에 붙음 (7-4) */
+.shelf {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: var(--seed-dimension-x3);
+}
+.shelfUnit {
+  --pad: var(--seed-dimension-x1_5);
+  flex: 0 1 auto;
+  width: calc(var(--sw) * 4 + var(--seed-dimension-x3) * 3 + var(--pad) * 2);
+  max-width: 100%;
+  height: calc(var(--cap) + var(--seed-dimension-x4));
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spines {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--seed-dimension-x3);
+  padding-inline: var(--pad);
+}
+.spines > :nth-child(1) { --h: 0.82; }
+.spines > :nth-child(2) { --h: 0.94; }
+.spines > :nth-child(3) { --h: 0.88; }
+.spines > :nth-child(4) { --h: 1; }
+.spine {
+  position: relative;
+  flex: 0 1 var(--sw);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  height: calc(var(--h) * 100%);
+  container-type: size; /* 짧은 화면에서 책등이 낮아지면 세로 이름을 뺌(아래 @container) */
+  padding-top: calc(var(--seed-dimension-x6) + var(--seed-dimension-x0_5) + var(--seed-dimension-x2));
+  overflow: hidden;
+  border-radius: var(--seed-radius-r1) var(--seed-radius-r1) 0 0;
+  /* 둥근 책등 2 ~ 3톤 — 왼쪽 밝은 면 · 오른쪽 어두운 면 · 머리띠(위 안쪽 x1 종이색) */
+  background:
+    linear-gradient(
+      to right,
+      var(--seed-color-palette-static-white-alpha-100) 0 var(--seed-dimension-x1),
+      transparent var(--seed-dimension-x1) calc(100% - var(--seed-dimension-x1)),
+      var(--seed-color-palette-static-black-alpha-200) calc(100% - var(--seed-dimension-x1))
+    ),
+    var(--c);
+  box-shadow: inset 0 var(--seed-dimension-x1) 0 0 var(--blb-paper-edge); /* token-exception: B-E9 */
+  color: var(--bl-bg-paper); /* token-exception: E4 — 남색 10 : 1 · 먹 13 : 1 · 초록 6.7 : 1 */
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate var(--seed-duration-d3) var(--seed-timing-function-enter);
+}
+.spine[data-spine="spine-6"] { --c: var(--bl-spine-6); }
+.spine[data-spine="spine-4"] { --c: var(--bl-spine-4); }
+.spine[data-spine="spine-5"] { --c: var(--bl-spine-5); }
+.spine[data-spine="spine-3"] { --c: var(--bl-spine-3); color: var(--bl-spine-4); } /* 주황 위 먹 글자 약 6 : 1 */
+/* 띠 2줄 — 위 · 아래 x6 지점 · 종이색 45% */
+.spine::before,
+.spine::after {
+  content: "";
+  position: absolute;
+  left: var(--seed-dimension-x1_5);
+  right: var(--seed-dimension-x1_5);
+  height: var(--seed-dimension-x0_5);
+  border-radius: var(--seed-radius-full);
+  background: var(--bl-bg-paper); /* token-exception: E4 */
+  opacity: 0.45;
+}
+.spine::before { top: var(--seed-dimension-x6); }
+.spine::after { bottom: var(--seed-dimension-x6); }
+/* 번호 라벨 — 가로 쓰기 · 종이색 사각 안 명조 700 숫자 (「장」은 목록이 말함) */
+.spineNo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x6);
+  height: var(--seed-dimension-x6);
+  border-radius: var(--seed-radius-r0_5);
+  background: var(--bl-bg-paper); /* token-exception: E4 */
+  color: var(--c);
+  font-family: var(--bl-font-family-display); /* token-exception: E12 */
+  font-size: var(--seed-font-size-t5);
+  line-height: 1;
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.spine[data-spine="spine-3"] .spineNo {
+  color: var(--bl-spine-4);
+}
+/* 장 이름 — 세로 쓰기(회전 아님) · 한글이 바로 섬 · 360 은 번호만 */
+.spineName {
+  display: none;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: var(--seed-font-size-t5);
+  line-height: 1;
+  font-weight: var(--seed-font-weight-bold);
+  letter-spacing: 0.2em;
+}
+/* 책등이 x16 × 2 + x2(136) 보다 낮으면 이름 없이 번호만 — 컨테이너 조건에는 변수를 쓸 수 없어 값으로 적음 */
+@container (max-height: 136px) {
+  .spineName {
+    display: none !important;
+  }
+}
+.spine:active {
+  scale: 0.98;
+}
+/* 선반 — 윗면 x1 · 앞면 x2 · 닿는 그늘 x1 (흐림 없는 띠) */
+.shelfBoard {
+  flex: none;
+  height: var(--seed-dimension-x3);
+  border-radius: 0 0 var(--seed-radius-r0_5) var(--seed-radius-r0_5);
+  background:
+    linear-gradient(var(--seed-color-palette-static-black-alpha-400), var(--seed-color-palette-static-black-alpha-400)) 0 var(--seed-dimension-x1) / 100% var(--seed-dimension-x2) no-repeat,
+    linear-gradient(var(--bl-bg-paper-deep), var(--bl-bg-paper-deep)) 0 var(--seed-dimension-x1) / 100% var(--seed-dimension-x2) no-repeat,
+    var(--blb-paper-edge); /* token-exception: E4 · B-E9 */
+  box-shadow: 0 var(--seed-dimension-x1) 0 0 var(--seed-color-palette-static-black-alpha-200);
+}
+
+/* 목록 행 ↔ 같은 장 책등 (H-m4 · M1 + M2) — 행 면은 움직임 줄이기에도, 책등 빠져나옴은 움직임 허용일 때만 */
+@media (hover: hover) and (pointer: fine) {
+  .tocRow:hover,
+  .toc:has(.spine[data-ch="1"]:hover) .tocRow[data-ch="1"],
+  .toc:has(.spine[data-ch="2"]:hover) .tocRow[data-ch="2"],
+  .toc:has(.spine[data-ch="3"]:hover) .tocRow[data-ch="3"],
+  .toc:has(.spine[data-ch="4"]:hover) .tocRow[data-ch="4"] {
+    /* W9 r2 가벼움 — 종이 위 호버 = 투명 겹(종이색이 비침) · 눌림(bg-transparent-pressed = black-alpha-100)과 같은 겹 계열.
+       설치본 SEED 에 static-black-alpha-50 이 없어(100 ~ 1000 만) 눌림 겹의 절반으로 섞음 — 토큰만 */
+    background: color-mix(in srgb, var(--seed-color-palette-static-black-alpha-100) 50%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spine:hover,
+  .toc:has(.tocRow[data-ch="1"]:hover) .spine[data-ch="1"],
+  .toc:has(.tocRow[data-ch="2"]:hover) .spine[data-ch="2"],
+  .toc:has(.tocRow[data-ch="3"]:hover) .spine[data-ch="3"],
+  .toc:has(.tocRow[data-ch="4"]:hover) .spine[data-ch="4"] {
+    translate: 0 calc(var(--seed-dimension-x2) * -1); /* 책을 꺼내는 몸짓 */
+  }
+}
+
+/* ── 면지 · 장서표 (1024+ 왼쪽 쪽 · 기본 숨김) ── */
+.leaf {
+  display: none;
+}
+
+/* ── 카카오 · 안내 한 자리 (7-5) ── */
+.cta {
+  width: min(100%, calc(var(--seed-dimension-x16) * 6));
+  margin-top: var(--seed-dimension-x6);
+}
+.hint {
+  display: grid;
+  width: 100%;
+  margin-top: var(--seed-dimension-x3);
+  height: var(--seed-dimension-x5);
+}
+.hint > p {
+  grid-area: 1 / 1;
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-dimension-x5);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--seed-color-fg-neutral-muted);
+}
+.hintClosed {
+  opacity: var(--hint-closed);
+}
+.hintOpen {
+  opacity: var(--hint-open);
+}
+.deskStack {
+  display: none;
+}
+@media (max-height: 551px) {
+  .hint {
+    display: none;
+  }
+}
+
+/* ── 768 ~ ── */
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--seed-font-size-t14);
+  }
+  /* W9 r2 가벼움 — 넓은 표지(768 · 1024+)의 그림 창 16:9 → 4:3: 그림이 표지 위쪽을 더 채워 큰 문장 아래 빈 남색을 줄임 (같은 그림 · cover) */
+  .art {
+    aspect-ratio: 4 / 3;
+  }
+  .toc {
+    --cap: calc(var(--seed-dimension-x16) * 3.5);
+    --sw: var(--seed-dimension-x16);
+    padding: var(--seed-dimension-x8);
+  }
+  .tocTitle {
+    padding-bottom: var(--seed-dimension-x3);
+    font-size: var(--seed-font-size-t9);
+    line-height: var(--seed-line-height-t9);
+  }
+  .tocList {
+    margin-top: var(--seed-dimension-x4);
+  }
+  .tocRow {
+    min-height: var(--seed-dimension-x12);
+  }
+  .tocName,
+  .tocPageNo {
+    font-size: var(--seed-font-size-t5);
+    line-height: var(--seed-line-height-t5);
+  }
+  .shelf {
+    padding-top: var(--seed-dimension-x8);
+  }
+  .shelfUnit {
+    --pad: var(--seed-dimension-x4);
+  }
+  .spineName {
+    display: block;
+  }
+}
+
+/* ── 1024+ — 표지 x16 × 8 · 펼친 면 (7-2 · 7-3) ── */
+@media (min-width: 1024px) {
+  .stage {
+    --spread: clamp(0, calc((var(--p) - 0.6) / 0.25), 1);
+    --hint-open: clamp(0, calc((var(--p) - 0.6) / 0.25), 1);
+    /* 고정 부분 172 = 위 x8 + 아래 x8 + 카카오 위 x6 + 카카오 52 + x3 + 안내 20 */
+    --cover-fixed: calc(var(--seed-dimension-x8) * 2 + var(--seed-dimension-x6) + var(--seed-dimension-x13) + var(--seed-dimension-x3) + var(--seed-dimension-x5));
+    --cover-w: min(
+      calc(var(--seed-dimension-x16) * 8),
+      calc(var(--bl-content-max) / 2),
+      calc((100vw - var(--seed-dimension-spacing-x-global-gutter) * 2) / 2 - var(--board)),
+      calc((100svh - var(--cover-fixed)) / 1.42)
+    );
+  }
+  .frontInner {
+    padding: var(--seed-dimension-x10) var(--seed-dimension-x10) var(--seed-dimension-x8) calc(var(--seed-dimension-x10) + var(--seed-dimension-x2));
+    gap: var(--seed-dimension-x5);
+  }
+  .cta {
+    width: calc(var(--seed-dimension-x16) * 5);
+  }
+
+  /* 하드커버 판(오른쪽 · 뒤표지) — 펼친 면에서 쪽보다 둘레 x2 크게 · 그림자 s3 는 판에만 */
+  .book::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: calc(var(--board) * -1) calc(var(--board) * -1) calc(var(--board) * -1) 0;
+    border-radius: 0 var(--seed-radius-r2) var(--seed-radius-r2) 0;
+    background: var(--blb-cover) url("/assets/illust-b/cover-cloth.svg") 0 0 / var(--seed-dimension-x2) var(--seed-dimension-x2); /* token-exception: B-E1 */
+    box-shadow: var(--seed-shadow-s3); /* token-exception: B-E7 */
+    opacity: var(--spread);
+  }
+
+  .toc {
+    padding: var(--seed-dimension-x10);
+    border-radius: 0 var(--seed-radius-r1) var(--seed-radius-r1) 0;
+  }
+  /* 거터 음영 2단 + 접힘선 (오른쪽 쪽 왼쪽 끝) · 종이 블록 두께 (오른쪽 끝 안쪽 x1 · 세로줄 — 4 안에 1px 줄은 2줄까지 또렷) */
+  .toc::before,
+  .toc::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    opacity: var(--spread);
+    pointer-events: none;
+  }
+  .toc::before {
+    left: 0;
+    width: var(--seed-dimension-x10);
+    border-radius: inherit;
+    background:
+      linear-gradient(to right, var(--seed-color-palette-static-black-alpha-500) 0 1px, transparent 1px),
+      linear-gradient(
+        to right,
+        var(--seed-color-palette-static-black-alpha-400) 0,
+        var(--seed-color-palette-static-black-alpha-200) var(--seed-dimension-x2),
+        transparent 100%
+      );
+  }
+  .toc::after {
+    right: 0;
+    width: var(--seed-dimension-x1);
+    border-radius: 0 var(--seed-radius-r1) var(--seed-radius-r1) 0;
+    background:
+      repeating-linear-gradient(
+        to left,
+        var(--seed-color-palette-static-black-alpha-200) 0 1px,
+        transparent 1px var(--seed-dimension-x0_5)
+      ),
+      var(--blb-paper-edge); /* token-exception: B-E9 */
+  }
+  .spines {
+    gap: var(--seed-dimension-x3);
+  }
+  .toc {
+    --sw: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  }
+
+  /* 왼쪽 판(앞표지 안쪽) + 면지 — 책등 쪽(오른쪽) 축으로 scaleX 0 → 1 */
+  .leaf {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--board) * -1);
+    bottom: calc(var(--board) * -1);
+    right: 100%;
+    width: calc(var(--cover-w) + var(--board));
+    padding: var(--board) 0 var(--board) var(--board);
+    border-radius: var(--seed-radius-r2) 0 0 var(--seed-radius-r2);
+    background: var(--blb-cover) url("/assets/illust-b/cover-cloth.svg") 0 0 / var(--seed-dimension-x2) var(--seed-dimension-x2); /* token-exception: B-E1 */
+    box-shadow: var(--seed-shadow-s3); /* token-exception: B-E7 */
+    clip-path: inset(calc(var(--seed-dimension-x16) * -1) 0 calc(var(--seed-dimension-x16) * -1) calc(var(--seed-dimension-x16) * -1));
+    transform-origin: right center;
+    scale: var(--spread) 1;
+  }
+  .endpaper {
+    position: relative;
+    height: 100%;
+    border-radius: var(--seed-radius-r1) 0 0 var(--seed-radius-r1);
+    background-color: var(--bl-bg-paper-deep); /* token-exception: E4 */
+    background-size: calc(var(--seed-dimension-x16) * 1.5) calc(var(--seed-dimension-x16) * 1.5);
+  }
+  /* 면지 무늬 · 장서표 그림은 첫 화면 뒤에 받음 (data-late) */
+  .stage[data-late] .endpaper {
+    background-image: url("/assets/illust-b/endpaper.svg");
+  }
+  .endpaper::before,
+  .endpaper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+  /* 종이 블록 두께 — 왼쪽 끝 안쪽 */
+  .endpaper::before {
+    left: 0;
+    width: var(--seed-dimension-x1);
+    border-radius: var(--seed-radius-r1) 0 0 var(--seed-radius-r1);
+    background:
+      repeating-linear-gradient(
+        to right,
+        var(--seed-color-palette-static-black-alpha-200) 0 1px,
+        transparent 1px var(--seed-dimension-x0_5)
+      ),
+      var(--blb-paper-edge); /* token-exception: B-E9 */
+  }
+  /* 거터 음영 — 왼쪽 쪽 오른쪽 끝 */
+  .endpaper::after {
+    right: 0;
+    width: var(--seed-dimension-x10);
+    background:
+      linear-gradient(to left, var(--seed-color-palette-static-black-alpha-500) 0 1px, transparent 1px),
+      linear-gradient(
+        to left,
+        var(--seed-color-palette-static-black-alpha-400) 0,
+        var(--seed-color-palette-static-black-alpha-200) var(--seed-dimension-x2),
+        transparent 100%
+      );
+  }
+
+  /* 장서표 (7-3-1) — 쪽 × 0.52 · 3 : 4 · 가로 가운데 · 세로 45% · 글은 DOM (bookplate.svg 글자 자리 비율) */
+  .plate {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 52%;
+    aspect-ratio: 3 / 4;
+    translate: -50% -50%;
+    background-color: var(--bl-bg-paper); /* token-exception: E4 */
+    background-size: 100% 100%;
+    box-shadow: 0 0 0 1px var(--seed-color-palette-static-black-alpha-200);
+    color: var(--bl-spine-6); /* token-exception: E3 */
+    text-align: center;
+  }
+  .stage[data-late] .plate {
+    background-image: url("/assets/illust-b/bookplate.svg");
+  }
+  .plate > * {
+    position: absolute;
+    display: grid;
+    margin: 0;
+  }
+  .plateMark {
+    left: 16.7%;
+    right: 16.7%;
+    top: 9.4%;
+    height: 6.9%;
+    place-items: center;
+    font-size: var(--seed-font-size-t3);
+    line-height: 1;
+    font-weight: var(--seed-font-weight-bold);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em; /* 자간 뒤 여백만큼 — 가운데 맞춤 */
+  }
+  .plateOwner {
+    left: 16.7%;
+    right: 16.7%;
+    top: 35%;
+    height: 6.9%;
+    place-items: center;
+    font-size: var(--seed-font-size-t4);
+    line-height: 1;
+    font-weight: var(--seed-font-weight-bold);
+  }
+  .plateVol {
+    left: 16.7%;
+    right: 45.8%;
+    top: 76.3%;
+    height: 6.8%;
+    place-items: center start;
+    font-size: var(--seed-font-size-t3);
+    line-height: 1;
+    font-weight: var(--seed-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  /* 도장 자리 x64.2 ~ 88.3 · y70.6 ~ 88.8 — 장서인 56 이 그 안에 다 들어감 */
+  .plateSlot {
+    left: 64.2%;
+    top: 70.6%;
+    width: 24.1%;
+    height: 18.2%;
+    place-items: center;
+  }
+  .plateSlot > .plateSeal[data-kind] {
+    width: min(var(--seed-dimension-x14), 92%);
+  }
+  /* 「내 / 책」 두 글자가 도장 안쪽 테 안에 들어가게 (56 에서 안쪽 테 약 24) */
+  .plateSlot > .plateSeal[data-kind] > span {
+    font-size: var(--seed-font-size-t2);
+    line-height: 1;
+    word-spacing: -0.25em;
+  }
+
+  .deskStack {
+    display: block;
+    position: absolute;
+    left: calc(50% + var(--cover-w) / 2 + var(--seed-dimension-x12));
+    top: calc(var(--cover-w) * 1.42);
+    width: calc(var(--seed-dimension-x16) * 3.5);
+    translate: 0 -100%;
+    opacity: calc(1 - var(--fold));
+    pointer-events: none;
+  }
+}
+
+/* 장서인 찍힘 (H-m2) — V1 마지막 박자 · p 0.8 을 처음 넘을 때 한 번 · 되풀이 없음 */
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-stamped]) .plateSeal {
+    opacity: 0;
+  }
+  .stage[data-stamped] .plateSeal {
+    animation: stamp var(--seed-duration-d4) var(--seed-timing-function-enter-expressive) both;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ── 움직임 줄이기 — 무대 고정 없음 · 표지 → 카카오 → 차례 쪽 → 차례 안내가 흐름으로 (책상 없음) ── */
+.stage[data-flat] {
+  height: auto;
+  --fold: 0;
+  --spread: 0;
+  --hint-open: 1;
+}
+.stage[data-flat] .pin {
+  position: static;
+  height: auto;
+  min-height: 100svh;
+  padding-block: var(--seed-dimension-x6) var(--seed-dimension-x16);
+  overflow: visible;
+}
+.stage[data-flat] .bundle::before,
+.stage[data-flat] .book::before {
+  content: none;
+}
+.stage[data-flat] .book {
+  display: contents;
+}
+.stage[data-flat] .front,
+.stage[data-flat] .toc {
+  position: relative;
+  width: var(--cover-w);
+  aspect-ratio: 1 / 1.42;
+}
+.stage[data-flat] .front { order: 1; }
+.stage[data-flat] .cta { order: 2; }
+.stage[data-flat] .toc {
+  order: 3;
+  margin-top: var(--seed-dimension-x16);
+  border-radius: var(--seed-radius-r2);
+}
+.stage[data-flat] .hint {
+  order: 4;
+  display: grid;
+  margin-top: var(--seed-dimension-x4);
+}
+.stage[data-flat] .leaf,
+.stage[data-flat] .deskStack {
+  display: none;
+}
+
+/* ════════ 1장 끝 (`ProblemEndB` · W2 r2 8장) ════════ */
+.end {
+  padding-block: var(--seed-dimension-x16) var(--seed-dimension-x8);
+}
+.endText {
+  display: grid;
+  gap: var(--seed-dimension-x6);
+}
+/* 배경 단락 — 처음부터 먹 글자 (V8 삭제) · 한 덩어리 */
+.endBody {
+  max-width: calc(var(--seed-dimension-x16) * 8);
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-medium);
+  color: var(--seed-color-fg-neutral);
+}
+/* 넓은 2단 책장 — 열 전체 폭 · 두 겹(흐려지는 겹 아래 · 기록된 겹 위) + 종이 덮개 */
+.endArt {
+  --r: 0;
+  position: relative;
+  container-type: inline-size;
+  margin-top: var(--seed-dimension-x10);
+  aspect-ratio: 328 / 176;
+  overflow: clip;
+}
+.endArt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 덮개 판 — 바탕과 같은 종이 · 왼쪽 끝 x16 그라데이션(정지) · 스크롤 진행만큼 오른쪽 밖으로 (M3) */
+.endCover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--seed-dimension-x16) * -1);
+  width: calc(100% + var(--seed-dimension-x16));
+  background: linear-gradient(to right, transparent, var(--bl-bg-paper) var(--seed-dimension-x16)); /* token-exception: E4 */
+  translate: calc((0.45 + 0.55 * var(--r)) * 100cqw) 0;
+  pointer-events: none;
+}
+.endArt[data-live] .endCover {
+  will-change: translate;
+}
+/* 그림 실패 — 선반 선 2줄 + 대체 텍스트 */
+.endArt[data-failed] {
+  background:
+    linear-gradient(var(--seed-color-stroke-neutral-muted), var(--seed-color-stroke-neutral-muted)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--seed-color-stroke-neutral-muted), var(--seed-color-stroke-neutral-muted)) 0 100% / 100% 1px no-repeat;
+}
+.endArt[data-failed] .endCover,
+.endArt[data-failed] img[alt=""] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .endCover {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .endArt {
+    aspect-ratio: 1080 / 288;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .end {
+    max-width: calc(var(--seed-dimension-x16) * 10 + var(--seed-dimension-x6) * 2);
+  }
+}
+@media (min-width: 1024px) {
+  .endText {
+    max-width: calc(100% * 7 / 12);
+  }
+}
+
+/* W9 r2 #3 — 표지 안쪽 폭 < 380 (1366×657 등 낮은 화면에서 표지가 화면 높이로 줄 때)이면 큰 문장 t13 (360 과 같은 단계) · token-exception: B-E13 컨테이너 조건 px */
+@container (max-width: 379px) {
+  .title {
+    font-size: var(--seed-font-size-t13);
+  }
+}

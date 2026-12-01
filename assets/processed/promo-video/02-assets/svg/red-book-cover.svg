@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="440" viewBox="0 0 320 440">
+  <ellipse cx="166" cy="430" rx="140" ry="9" fill="#1F2A26" opacity=".12"/>
+  <rect x="14" y="0" width="300" height="420" rx="14" fill="#F7F3EC"/>
+  <rect x="0" y="0" width="300" height="420" rx="14" fill="#E5484D"/>
+  <rect x="0" y="0" width="22" height="420" rx="10" fill="#C93B40"/>
+  <clipPath id="c"><rect x="22" y="0" width="278" height="420" rx="12"/></clipPath>
+  <g clip-path="url(#c)"><ellipse cx="190" cy="170" rx="40" ry="30" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="3"/><ellipse cx="190" cy="170" rx="62" ry="47" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.67" stroke-width="3"/><ellipse cx="190" cy="170" rx="84" ry="64" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.59" stroke-width="3"/><ellipse cx="190" cy="170" rx="106" ry="81" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.51" stroke-width="3"/><ellipse cx="190" cy="170" rx="128" ry="98" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.43" stroke-width="3"/><ellipse cx="190" cy="170" rx="150" ry="115" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/><ellipse cx="190" cy="170" rx="172" ry="132" transform="rotate(-18 190 170)" fill="none" stroke="#FFFFFF" stroke-opacity="0.27" stroke-width="3"/></g>
+  <circle cx="196" cy="168" r="6" fill="#FFFFFF"/>
+  <rect x="44" y="318" width="150" height="18" rx="9" fill="#FFFFFF"/>
+  <rect x="44" y="346" width="92" height="10" rx="5" fill="#FFFFFF" opacity=".7"/>
+  <rect x="40" y="18" width="10" height="120" rx="5" fill="#FFFFFF" opacity=".18"/>
+</svg>

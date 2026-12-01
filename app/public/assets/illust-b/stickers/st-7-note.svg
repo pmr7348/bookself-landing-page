@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none">
+<!-- ST-7 쪽지(노랑 포스트잇 · 오른쪽 아래 접힘) 200×120 · 흰 다이컷 · −2° · 글자 자리 x24~160 · y24~84(비율 12~80% · 20~70%) · 먹 글자(노랑 위 9:1) -->
+<g transform="rotate(-2 100 60)"><path d="M16 10H184q4 0 4 4V86L162 112H16q-4 0-4-4V14q0-4 4-4Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/><path d="M16 10H184q4 0 4 4V86L162 112H16q-4 0-4-4V14q0-4 4-4Z" fill="#f5b83d"/><path d="M188 86L162 112V92q0-6 6-6Z" fill="#1f2a26" fill-opacity="0.14"/><rect x="16" y="12" width="168" height="4" rx="2" fill="#ffffff" fill-opacity="0.25"/></g>
+</svg>

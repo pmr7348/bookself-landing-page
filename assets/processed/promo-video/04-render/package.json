@@ -1,0 +1,12 @@
+{
+  "name": "bookself-promo-render",
+  "private": true,
+  "type": "module",
+  "description": "Bookself 소개 영상 렌더 도구 (앱과 별도 의존성)",
+  "scripts": {
+    "audio": "node make-audio.mjs",
+    "stills": "node render.mjs --stills 2.4,4.2,7.4,10.2,14.0,16.9,19.0,22.8,25.4,33.4,36.6,41.4,44.0,48.4,51.0,58.0",
+    "render": "node render.mjs"
+  },
+  "dependencies": { "ffmpeg-static": "5.2.0" }
+}

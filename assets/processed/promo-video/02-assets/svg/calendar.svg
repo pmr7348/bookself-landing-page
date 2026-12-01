@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440">
+  <!-- 탁상 달력 · S2c 「올해 몇 권 읽었더라?」 — 월 숫자는 HTML 에서 넘김 애니메이션으로 덮는다 -->
+  <ellipse cx="210" cy="428" rx="170" ry="10" fill="#1F2A26" opacity=".1"/>
+  <rect x="30" y="40" width="360" height="380" rx="28" fill="#FFFFFF"/>
+  <rect x="30" y="40" width="360" height="110" rx="28" fill="#E5484D"/>
+  <rect x="30" y="110" width="360" height="40" fill="#E5484D"/>
+  <rect x="96" y="14" width="22" height="64" rx="11" fill="#2B2F33"/>
+  <rect x="302" y="14" width="22" height="64" rx="11" fill="#2B2F33"/>
+  <g fill="#E8DCC8">
+    <rect x="70" y="350" width="42" height="12" rx="6"/><rect x="132" y="350" width="42" height="12" rx="6"/>
+    <rect x="194" y="350" width="42" height="12" rx="6"/><rect x="256" y="350" width="42" height="12" rx="6"/>
+    <rect x="70" y="378" width="42" height="12" rx="6"/><rect x="132" y="378" width="42" height="12" rx="6"/>
+  </g>
+</svg>

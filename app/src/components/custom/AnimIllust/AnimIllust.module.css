@@ -1,0 +1,244 @@
+/* 움직이는 2D 그림 — 묶음(class)마다 한 번 (M3 · SEED 시간 · 곡선) · 반복 없음 · 회전 없음 */
+.root {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.root :global(svg) {
+  width: 100%;
+  height: 100%;
+}
+.root :global(g[class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 재생 전 — 움직일 묶음은 시작 상태로 대기 */
+  .root:not([data-play]) :global(g[class]) {
+    opacity: 0;
+  }
+  .root[data-play] :global(g[class]) {
+    animation-duration: var(--bl-duration-long-1); /* token-exception: E7 — 그림 연출 0.6초 */
+    animation-timing-function: var(--seed-timing-function-enter);
+    animation-fill-mode: both;
+  }
+
+  /* ── 문제 1 · 같은 책을 또 사요 — 첫 책이 놓이고, 같은 책이 옆으로 미끄러져 들어온 뒤 「×2」 도장 ── */
+  .root[data-art="problem-1"][data-play] :global(.book-a) {
+    animation-name: rise;
+  }
+  .root[data-art="problem-1"][data-play] :global(.book-b) {
+    animation-name: slideIn;
+    animation-delay: var(--seed-duration-d4);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="problem-1"][data-play] :global(.stamp) {
+    animation-name: stamp;
+    animation-delay: calc(var(--bl-duration-long-1) + var(--seed-duration-d4));
+    animation-duration: var(--seed-duration-d5);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+
+  /* ── 문제 2 · 빌린 책은 반납하면 기억에서도 사라져요 — 책장 → 빈자리 점선이 깜빡 → 점 자취가 차례로 → 책이 날아가 멀어짐 ── */
+  .root[data-art="problem-2"][data-play] :global(.shelf) {
+    animation-name: fade;
+  }
+  .root[data-art="problem-2"][data-play] :global(.gap) {
+    animation-name: blink;
+    animation-duration: var(--bl-duration-long-2); /* token-exception: E7 */
+    animation-delay: var(--seed-duration-d3);
+  }
+  .root[data-art="problem-2"][data-play] :global(.trail) {
+    opacity: 1;
+    animation: none;
+  }
+  .root[data-art="problem-2"] :global(.dot) {
+    opacity: 0;
+  }
+  .root[data-art="problem-2"][data-play] :global(.dot) {
+    animation: fade var(--seed-duration-d3) var(--seed-timing-function-enter) both;
+  }
+  .root[data-art="problem-2"][data-play] :global(.book) {
+    animation-name: flyAway;
+    animation-duration: var(--bl-duration-long-2); /* token-exception: E7 */
+    animation-delay: var(--seed-duration-d5);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+
+  /* ── 문제 3 · 읽은 기록이 남지 않아요 (r3 · 「그 문장, 어디 적었지?」) — 메모 · 표 · 사진 조각이 가운데에서 사방으로 흩어지고(d1 간격) · 다 흩어진 뒤 「?」가 남음 ── */
+  .root[data-art="problem-3"][data-play] :global(.memo-1),
+  .root[data-art="problem-3"][data-play] :global(.sheet),
+  .root[data-art="problem-3"][data-play] :global(.memo-2),
+  .root[data-art="problem-3"][data-play] :global(.photo-1),
+  .root[data-art="problem-3"][data-play] :global(.photo-2) {
+    animation-name: burst;
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  /* 출발점 = 가운데(「?」) 쪽으로 약 60% · 조각 사이 지연 d1 */
+  .root[data-art="problem-3"] :global(.memo-1) {
+    --sx: calc(var(--seed-dimension-x16) * 1.2);
+    --sy: var(--seed-dimension-x12);
+  }
+  .root[data-art="problem-3"] :global(.sheet) {
+    --sx: calc(var(--seed-dimension-x16) * -1.2);
+    --sy: var(--seed-dimension-x12);
+    animation-delay: var(--seed-duration-d1);
+  }
+  .root[data-art="problem-3"] :global(.photo-1) {
+    --sx: calc(var(--seed-dimension-x16) * -1.2);
+    --sy: calc(var(--seed-dimension-x12) * -1);
+    animation-delay: calc(var(--seed-duration-d1) * 2);
+  }
+  .root[data-art="problem-3"] :global(.memo-2) {
+    --sx: calc(var(--seed-dimension-x16) * 1.2);
+    --sy: calc(var(--seed-dimension-x12) * -1);
+    animation-delay: calc(var(--seed-duration-d1) * 3);
+  }
+  .root[data-art="problem-3"] :global(.photo-2) {
+    --sx: 0px;
+    --sy: calc(var(--seed-dimension-x16) * 1.2);
+    animation-delay: calc(var(--seed-duration-d1) * 4);
+  }
+  .root[data-art="problem-3"][data-play] :global(.q) {
+    animation-name: pop;
+    animation-delay: calc(var(--seed-duration-d6) + var(--seed-duration-d4));
+    animation-duration: var(--seed-duration-d6);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+
+  /* ── 사람 1 · 지민 — 서점 서가 → 빨간 책을 집어 듦 → 생각 구름(집 책장) → 물음표 ── */
+  .root[data-art="persona-1"][data-play] :global(.shelf) {
+    animation-name: fade;
+  }
+  .root[data-art="persona-1"][data-play] :global(.held) {
+    animation-name: rise;
+    animation-delay: var(--seed-duration-d3);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="persona-1"][data-play] :global(.thought) {
+    animation-name: grow;
+    animation-delay: var(--seed-duration-d6);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="persona-1"][data-play] :global(.q) {
+    animation-name: pop;
+    animation-delay: calc(var(--bl-duration-long-1) + var(--seed-duration-d4));
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+
+  /* ── 사람 2 · 현우 — 도서관 책이 쌓이고 · 내 책이 섞여 들어오고 · 「다 읽으셨나요?」 반납 질문 카드 → 체크 (반납일 기능 없음 · 2026-11-18 정정) ── */
+  .root[data-art="persona-2"][data-play] :global(.stack) {
+    animation-name: drop;
+  }
+  .root[data-art="persona-2"][data-play] :global(.own) {
+    animation-name: slideIn;
+    animation-delay: var(--seed-duration-d4);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="persona-2"][data-play] :global(.tag) {
+    animation-name: drop;
+    animation-delay: var(--seed-duration-d6);
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="persona-2"][data-play] :global(.mark) {
+    animation-name: stamp;
+    animation-delay: calc(var(--bl-duration-long-1) + var(--seed-duration-d5));
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+
+  /* ── 사람 3 · 수아 — 사진첩 → 캡처 3장이 차례로 튀어나옴 → 합계 띠가 올라옴 ── */
+  .root[data-art="persona-3"][data-play] :global(.album) {
+    animation-name: fade;
+  }
+  .root[data-art="persona-3"][data-play] :global(.shot-1),
+  .root[data-art="persona-3"][data-play] :global(.shot-2),
+  .root[data-art="persona-3"][data-play] :global(.shot-3) {
+    animation-name: popOut;
+    animation-timing-function: var(--seed-timing-function-enter-expressive);
+  }
+  .root[data-art="persona-3"][data-play] :global(.shot-1) {
+    animation-delay: var(--seed-duration-d3);
+  }
+  .root[data-art="persona-3"][data-play] :global(.shot-2) {
+    animation-delay: calc(var(--seed-duration-d3) + var(--seed-duration-d2));
+  }
+  .root[data-art="persona-3"][data-play] :global(.shot-3) {
+    animation-delay: calc(var(--seed-duration-d3) + var(--seed-duration-d4));
+  }
+  .root[data-art="persona-3"][data-play] :global(.sum) {
+    animation-name: rise;
+    animation-delay: calc(var(--bl-duration-long-1) + var(--seed-duration-d4));
+  }
+}
+
+/* 점 자취 — 차례로 (최대 16점) */
+.root :global(.dot:nth-child(1)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 1) !important; }
+.root :global(.dot:nth-child(2)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 2) !important; }
+.root :global(.dot:nth-child(3)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 3) !important; }
+.root :global(.dot:nth-child(4)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 4) !important; }
+.root :global(.dot:nth-child(5)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 5) !important; }
+.root :global(.dot:nth-child(6)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 6) !important; }
+.root :global(.dot:nth-child(7)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 7) !important; }
+.root :global(.dot:nth-child(8)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 8) !important; }
+.root :global(.dot:nth-child(9)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 9) !important; }
+.root :global(.dot:nth-child(10)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 10) !important; }
+.root :global(.dot:nth-child(11)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 11) !important; }
+.root :global(.dot:nth-child(12)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 12) !important; }
+.root :global(.dot:nth-child(13)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 13) !important; }
+.root :global(.dot:nth-child(14)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 14) !important; }
+.root :global(.dot:nth-child(15)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 15) !important; }
+.root :global(.dot:nth-child(16)) { animation-delay: calc(var(--seed-duration-d5) + var(--seed-duration-d1) * 16) !important; }
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 var(--seed-dimension-x6); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes drop {
+  from { opacity: 0; translate: 0 calc(var(--seed-dimension-x6) * -1); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes slideIn {
+  from { opacity: 0; translate: calc(var(--seed-dimension-x16) * 0.75) calc(var(--seed-dimension-x3) * -1); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes stamp {
+  0% { opacity: 0; scale: 1.6; }
+  60% { opacity: 1; scale: 0.92; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes pop {
+  0% { opacity: 0; scale: 0.4; }
+  55% { opacity: 1; scale: 1.15; }
+  75% { scale: 0.95; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes grow {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes blink {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  45% { opacity: 0.3; }
+  65% { opacity: 1; }
+  80% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+@keyframes flyAway {
+  from { opacity: 0; translate: calc(var(--seed-dimension-x16) * -3) calc(var(--seed-dimension-x16) * 1.2); scale: 0.7; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes burst {
+  from { opacity: 0; translate: var(--sx, 0px) var(--sy, 0px); scale: 0.7; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes popOut {
+  from { opacity: 0; translate: 0 var(--seed-dimension-x8); scale: 0.8; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}

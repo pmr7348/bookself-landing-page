@@ -1,0 +1,280 @@
+/* ③ 끝 노선도 (설계 r2 6장 · V14′ · r3 배지 없음 — 명세 r3-4) — 값은 SEED 토큰 · tokens-ext 변수만 · 1px 는 괘선 굵기
+ * token-exception: B-E13 넓힘 — 범례 띠 굵기 = 지도 노선 굵기(본선 x1_5 / 1024+ x2 · 지선 x1 / 1024+ x1_5) */
+
+/* ── 카드 = 책에 접어 넣은 노선도 한 장 ── */
+.card {
+  position: relative;
+  margin-top: var(--seed-dimension-x16);
+  padding: calc(var(--seed-dimension-x3) + var(--seed-dimension-x6)) var(--seed-dimension-x4) var(--seed-dimension-x6);
+  border-radius: var(--seed-radius-r4);
+  /* 종이 결(B-S12a) — 무늬가 안 오면 종이 단색 */
+  background: url("/assets/illust-b/paper-grain.svg") 0 0 / var(--seed-dimension-x16) var(--seed-dimension-x16) repeat var(--bl-bg-paper); /* token-exception: E4 */
+  color: var(--seed-color-fg-neutral);
+  overflow: hidden;
+}
+/* 위 끝 노선색 띠 3줄 (각 x1 · 남색 · 먹 · 주황) */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--seed-dimension-x1) * 3);
+  background: linear-gradient(
+    to bottom,
+    var(--bl-spine-6) 0 var(--seed-dimension-x1),
+    var(--bl-spine-4) 0 calc(var(--seed-dimension-x1) * 2),
+    var(--bl-spine-3) 0
+  ); /* token-exception: E3 */
+}
+/* 안쪽 이중 괘선 (1px + 간격 x1 + 1px) */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x3) + var(--seed-dimension-x2)) var(--seed-dimension-x2) var(--seed-dimension-x2);
+  border: 1px solid var(--seed-color-stroke-neutral-muted);
+  border-radius: var(--seed-radius-r2);
+  outline: 1px solid var(--seed-color-stroke-neutral-muted);
+  outline-offset: calc(-1 * var(--seed-dimension-x1) - 2px);
+  pointer-events: none;
+}
+
+/* ── 머리 줄 ── */
+.head {
+  position: relative;
+  display: grid;
+  gap: var(--seed-dimension-x4);
+  padding-bottom: var(--seed-dimension-x5);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.mark {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-fg-neutral-muted);
+}
+.title {
+  margin-top: var(--seed-dimension-x1);
+  font-size: var(--seed-font-size-t8);
+  line-height: var(--seed-line-height-t8);
+  font-weight: var(--seed-font-weight-bold);
+}
+.sub {
+  margin-top: var(--seed-dimension-x1);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  color: var(--seed-color-fg-neutral-muted);
+}
+.legend {
+  display: grid;
+  gap: var(--seed-dimension-x2);
+}
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--seed-dimension-x2) var(--seed-dimension-x4);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  white-space: nowrap;
+}
+.legendRow li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1_5);
+}
+.legendSyms {
+  font-weight: var(--seed-font-weight-regular);
+  color: var(--seed-color-fg-neutral);
+}
+/* 범례 = 노선 색 띠(폭 x6 × 노선 굵기 · 끝 둥글게) + 이름 — 띠 → 이름 x2 · 사고 싶은 책 띠는 먹 1px 테두리(지도와 같은 바깥 1px) */
+.legendRow li:has(.legendStrip) {
+  gap: var(--seed-dimension-x2);
+}
+.legendStrip {
+  flex: none;
+  width: var(--seed-dimension-x6);
+  height: var(--lw);
+  border-radius: var(--seed-radius-full);
+  background: var(--c);
+  box-shadow: 0 0 0 1px var(--edge, transparent);
+}
+.sym {
+  flex: none;
+}
+
+/* ── 노선색 ── 남색 · 먹 위 종이색 글자 / 주황 위 먹 글자 + 먹 1px 테두리 (W4 Q1) */
+.own {
+  --c: var(--bl-spine-6);
+  --lw: var(--seed-dimension-x1_5); /* 본선 6 (1024+ 8) */
+}
+.bor {
+  --c: var(--bl-spine-4);
+  --lw: var(--seed-dimension-x1); /* 지선 4 (1024+ 6) */
+}
+.wish {
+  --c: var(--bl-spine-3);
+  --edge: var(--bl-spine-4);
+  --lw: var(--seed-dimension-x1);
+}
+
+/* ── 지도 ── viewBox = 실제 px · 좁은 화면만 줄어듦 (늘지 않음) */
+.maps {
+  position: relative;
+  margin-top: var(--seed-dimension-x6);
+}
+.map {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+.wide,
+.mid {
+  display: none;
+}
+@media (min-width: 768px) {
+  .vert {
+    display: none;
+  }
+  .mid {
+    display: block;
+  }
+}
+/* 1024+ 넓은 지도 — 그림 폭 848(viewBox 를 그림 끝까지로 줄임)이라 1024 카드 안쪽 880 에 줄지 않고 들어감 (r2 메인) */
+@media (min-width: 1024px) {
+  .mid {
+    display: none;
+  }
+  .wide {
+    display: block;
+  }
+}
+/* 지도는 카드 가운데 — 격자를 지키며 생긴 오른쪽 빈 띠를 양쪽으로 나눔 */
+.mid,
+.wide {
+  margin-inline: auto;
+}
+
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edgeLine {
+  stroke: var(--bl-spine-4); /* 주황 선 아래 먹 선 2px 넓게 = 양쪽 1px 테두리 (W4 Q1) */
+}
+.st {
+  fill: var(--bl-bg-paper); /* token-exception: E4 */
+  stroke: var(--c);
+}
+.edge {
+  fill: var(--bl-spine-4);
+}
+.act {
+  fill: var(--c);
+}
+.actEdge {
+  stroke: var(--bl-spine-4);
+  stroke-width: 1;
+}
+.bar {
+  fill: var(--c);
+}
+.capsule {
+  fill: var(--bl-bg-paper);
+  stroke: var(--bl-spine-4);
+  stroke-width: 2;
+}
+.tag {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1;
+}
+.label {
+  fill: var(--seed-color-fg-neutral);
+  font-weight: var(--seed-font-weight-bold);
+}
+.muted {
+  fill: var(--seed-color-fg-neutral-muted);
+  font-weight: var(--seed-font-weight-regular);
+}
+/* 지도 글자는 좌표에 맞춘 고정 크기 (static) */
+.t3 {
+  font-size: var(--seed-font-size-t3-static);
+}
+.t4 {
+  font-size: var(--seed-font-size-t4-static);
+}
+
+/* ── V14′ 노선 드러냄 — 한 번 · transform · opacity 만 ── */
+.wipeX,
+.wipeY {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wipeX,
+  .wipeY {
+    transition: transform var(--seed-duration-d6) var(--seed-timing-function-enter);
+  }
+  .late {
+    transition-delay: var(--seed-duration-d2);
+  }
+  .maps .capsule {
+    transition: opacity var(--seed-duration-d4) var(--seed-timing-function-enter) var(--seed-duration-d6);
+  }
+  .card:not([data-shown]) .wipeX {
+    transform: scale(0, 1);
+  }
+  .card:not([data-shown]) .wipeY {
+    transform: scale(1, 0);
+  }
+  .card:not([data-shown]) .maps .capsule {
+    opacity: 0;
+  }
+}
+
+/* ── 768+ (안쪽 576) ── */
+@media (min-width: 768px) {
+  .card {
+    padding: calc(var(--seed-dimension-x3) + var(--seed-dimension-x8)) var(--seed-dimension-x8) var(--seed-dimension-x8);
+  }
+  .card::after {
+    inset: calc(var(--seed-dimension-x3) + var(--seed-dimension-x3)) var(--seed-dimension-x3) var(--seed-dimension-x3);
+  }
+  .title {
+    font-size: var(--seed-font-size-t9);
+    line-height: var(--seed-line-height-t9);
+  }
+}
+
+/* ── 1024+ (안쪽 984 · 머리 줄 왼쪽 글 · 오른쪽 범례) ── */
+@media (min-width: 1024px) {
+  .card {
+    padding: calc(var(--seed-dimension-x3) + var(--seed-dimension-x12)) var(--seed-dimension-x12) var(--seed-dimension-x12);
+  }
+  .card::after {
+    inset: calc(var(--seed-dimension-x3) + var(--seed-dimension-x4)) var(--seed-dimension-x4) var(--seed-dimension-x4);
+  }
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--seed-dimension-x8);
+  }
+  .legend {
+    justify-items: end;
+    padding-top: var(--seed-dimension-x1);
+  }
+  .legendRow {
+    justify-content: flex-end;
+  }
+  .own {
+    --lw: var(--seed-dimension-x2);
+  }
+  .bor,
+  .wish {
+    --lw: var(--seed-dimension-x1_5);
+  }
+}

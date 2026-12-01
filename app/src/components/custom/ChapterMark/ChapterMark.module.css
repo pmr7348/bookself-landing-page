@@ -1,0 +1,131 @@
+/* 장 머리 띠 (명세 3판) — 장 바탕과 같은 불투명 띠 · sticky · 진행선 · 작은 카카오 버튼 */
+.root {
+  position: sticky;
+  top: 0;
+  z-index: var(--bl-z-chapter); /* token-exception: E8 */
+  height: var(--seed-dimension-x12);
+  background: var(--bl-bg-paper); /* token-exception: E4 */
+  color: var(--seed-color-fg-neutral);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+  --chapter-p: 0;
+}
+.root[data-tone="paper-deep"] {
+  background: var(--bl-bg-paper-deep); /* token-exception: E4 */
+}
+.root[data-tone="night"] {
+  background: var(--bl-bg-night); /* token-exception: E10 */
+}
+
+.inner {
+  height: 100%;
+  max-width: calc(var(--bl-content-max) + var(--seed-dimension-spacing-x-global-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+}
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--seed-dimension-x6);
+    max-width: calc(var(--bl-content-max) + var(--seed-dimension-x6) * 2);
+  }
+}
+
+.name {
+  font-weight: var(--seed-font-weight-medium);
+  white-space: nowrap;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x4);
+}
+.count {
+  display: none;
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.slash {
+  color: var(--seed-color-fg-neutral-subtle);
+  font-weight: var(--seed-font-weight-regular);
+}
+@media (min-width: 1024px) {
+  .count {
+    display: block;
+  }
+}
+
+/* V18 — 페이지 안 카카오 버튼이 보이면 숨김 · 없으면 나타남 */
+.cta {
+  opacity: 0;
+  translate: 0 var(--seed-dimension-x1);
+  pointer-events: none;
+  transition:
+    opacity var(--seed-duration-d3) var(--seed-timing-function-exit),
+    translate var(--seed-duration-d3) var(--seed-timing-function-exit);
+}
+.cta[data-show] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition:
+    opacity var(--seed-duration-d5) var(--seed-timing-function-enter),
+    translate var(--seed-duration-d5) var(--seed-timing-function-enter);
+}
+
+/* V3 진행선 — 장 안 스크롤 비율만큼 왼쪽에서 채움 (scaleX · 스크롤 진행) */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--seed-color-fg-neutral);
+  transform-origin: left center;
+  scale: var(--chapter-p) 1;
+}
+.root[data-tone="night"] .progress {
+  background: var(--seed-color-fg-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta[data-show] {
+    translate: 0 0;
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
+
+/* 768 ~ 1023 — 내용 열(640)과 같은 정렬선 (W9 UX v3 2차 #15′) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    max-width: calc(var(--seed-dimension-x16) * 10 + var(--seed-dimension-x6) * 2);
+  }
+}
+
+/* r2 T2 (2026-11-19) — 작은 카카오 버튼은 오른쪽 끝 겹침 층: 숨어 있으면 「n / 4」가 열 오른쪽 끝, 나타나면 「n / 4」는 투명도로 비킴 (밀림 0) */
+.right {
+  position: relative;
+}
+.cta {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+.cta[data-show] {
+  translate: 0 0;
+}
+.count {
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.right[data-cta] .count {
+  opacity: 0;
+}

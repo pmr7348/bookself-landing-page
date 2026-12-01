@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<!-- ST-1 장서인 「찍힌 도장」 64×64 (히어로 r2 · 2026-11-19) — seal.svg 에서 흰 다이컷 사각 · 흰 반짝임을 뺀 판 · 장서표 도장 자리 위에 종이에 바로 찍힌 모습 · 빨간 이중 테 · −2° (SVG 안) · 글자 자리 x20~44 · y20~44 · 글자는 DOM(빨강) · 바탕 투명 -->
+<g transform="rotate(-2 32 32)"><path d="M14 9h36a5 5 0 0 1 5 5v36a5 5 0 0 1 -5 5h-36a5 5 0 0 1 -5 -5v-36a5 5 0 0 1 5 -5zM14 14h36a0 0 0 0 1 0 0v36a0 0 0 0 1 0 0h-36a0 0 0 0 1 0 0v-36a0 0 0 0 1 0 0z" fill="#e5484d" fill-rule="evenodd"/><path d="M19.5 17h25a2.5 2.5 0 0 1 2.5 2.5v25a2.5 2.5 0 0 1 -2.5 2.5h-25a2.5 2.5 0 0 1 -2.5 -2.5v-25a2.5 2.5 0 0 1 2.5 -2.5zM19.5 18.5h25a1 1 0 0 1 1 1v25a1 1 0 0 1 -1 1h-25a1 1 0 0 1 -1 -1v-25a1 1 0 0 1 1 -1z" fill="#e5484d" fill-opacity="0.85" fill-rule="evenodd"/><rect x="22" y="54" width="12" height="2" rx="1" fill="#e5484d"/><rect x="53" y="30" width="2" height="9" rx="1" fill="#e5484d"/></g>
+</svg>

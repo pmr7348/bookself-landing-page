@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<!-- B-S03′ 면지 무늬 타일 96×96(x16 × 1.5) · 바탕 #efe8dc 포함 · 작은 책 1(먹 8% → 대비 1.152 : 1 · 띠 2줄 · −3°) + 점 2(먹 4.8%) · 그림 면적 r1 타일의 약 1/4 · 가장자리에 걸치지 않음(이음매 없음) -->
+<rect x="0" y="0" width="96" height="96" fill="#efe8dc"/><g transform="rotate(-3 27 44)"><rect x="22" y="18" width="10" height="26" rx="2" fill="#2a2d31" fill-opacity="0.08"/><rect x="22" y="23" width="10" height="1.6" fill="#efe8dc"/><rect x="22" y="38" width="10" height="1.4" fill="#efe8dc"/></g><circle cx="70" cy="62" r="2" fill="#2a2d31" fill-opacity="0.048"/><circle cx="34" cy="80" r="1.6" fill="#2a2d31" fill-opacity="0.048"/>
+</svg>

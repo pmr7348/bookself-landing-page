@@ -1,0 +1,114 @@
+/* 값: SEED 토큰 · E2(카카오 고정색) — Docs/visual-spec/landing.md 3장 */
+.root {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x13);
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 6);
+  padding-inline: var(--seed-dimension-x5);
+  border-radius: var(--seed-radius-r3);
+  background: var(--bl-kakao-container); /* token-exception: E2 */
+  color: var(--bl-kakao-label); /* token-exception: E2 */
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--seed-duration-pressed-scale) var(--seed-timing-function-pressed-scale);
+}
+
+/* 심볼은 왼쪽 고정 · 레이블은 버튼 가운데 (카카오 가이드) */
+.symbol {
+  position: absolute;
+  left: var(--seed-dimension-x5);
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--seed-dimension-x4_5);
+  height: var(--seed-dimension-x4_5);
+  display: grid;
+  place-items: center;
+  color: var(--bl-kakao-symbol); /* token-exception: E2 */
+}
+.symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  padding-inline: var(--seed-dimension-x6);
+}
+
+/* 덧칠 층 — 컨테이너 색은 그대로, 위에 검정 알파 한 겹 (W2 6장) */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--seed-color-palette-static-black-alpha-100); /* 설치본 SEED 에 alpha-50 없음 — 기본은 투명도 0 이라 보이지 않음 · 호버 · 눌림이 값을 바꿈 (r2 W9) */
+  opacity: 0;
+  transition: opacity var(--seed-duration-color-transition) var(--seed-timing-function-easing);
+}
+@media (hover: hover) and (pointer: fine) {
+  .root:hover::after {
+    background: var(--seed-color-palette-static-black-alpha-100);
+    opacity: 1;
+  }
+}
+.root:active {
+  transform: scale(0.98);
+}
+.root:active::after {
+  opacity: 1;
+  background: var(--seed-color-palette-static-black-alpha-200); /* 눌림은 호버(100)보다 한 단계 진하게 (r2 W9 2차 N3) */
+}
+.root[data-busy] {
+  cursor: progress;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--seed-color-stroke-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--bl-ring-gap); /* 종이 흰 띠 · 밤 밤색 띠 */
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .root:active {
+    transform: none;
+  }
+}
+
+/* 작은 크기 (3판 · 장 머리 띠 오른쪽 — 떠 있는 버튼 대신) — 카카오 가이드 색 · 심볼 · 모서리 유지 · 높이 x9 · 레이블 t4 */
+.root[data-size="small"] {
+  width: auto;
+  height: var(--seed-dimension-x9);
+  max-width: none;
+  gap: var(--seed-dimension-x1_5);
+  padding-inline: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t4); /* 모서리는 카카오 가이드 12(r3) 그대로 */
+  line-height: var(--seed-line-height-t4);
+}
+.root[data-size="small"] .symbol {
+  position: static;
+  translate: none;
+  width: var(--seed-dimension-x4);
+  height: var(--seed-dimension-x4);
+}
+.root[data-size="small"] .label {
+  padding-inline: 0;
+}
+
+/* 누름 영역 44 — 보이는 높이 36 은 그대로, 위아래 x1 씩 넓힘 (W9 UX v3 #2 · 가이드 8장) */
+.root[data-size="small"] {
+  overflow: visible;
+}
+.root[data-size="small"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1) * -1) 0;
+}

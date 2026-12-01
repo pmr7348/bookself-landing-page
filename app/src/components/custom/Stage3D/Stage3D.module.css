@@ -1,0 +1,27 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.still {
+  object-fit: cover; /* 밤판 구도는 cover 기준 (S5 · S6) */
+  transition: opacity var(--seed-duration-d6) var(--seed-timing-function-easing);
+}
+.canvas {
+  opacity: 0;
+  transition: opacity var(--seed-duration-d6) var(--seed-timing-function-easing);
+}
+.root[data-live] .canvas {
+  opacity: 1;
+}
+.root[data-live] .still {
+  opacity: 0;
+}

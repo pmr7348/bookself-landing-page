@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Bookself 소개 영상 — 그 책, 집에 있던가?</title>
+<!--
+  60초 · 1080×1920 · 모든 움직임은 CSS 애니메이션이고 지연(delay) = 영상 절대 시각(초).
+  렌더러(04-render/render.mjs)가 모든 애니메이션을 멈추고 currentTime 을 프레임 시각으로 맞춰 한 장씩 찍는다.
+  브라우저로 그냥 열면 실시간 재생된다 (미리보기).
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ───────── S1 훅 · 서점 0.0–5.3 ───────── -->
+  <section class="scene" style="--s:0s;--e:5.3s;background:#EFE4D2">
+    <div class="shelf-wrap" style="animation: focusShelf 1.2s cubic-bezier(.4,0,.2,1) 1.6s both">
+      <img src="../02-assets/svg/bookstore-shelf.svg" class="shelf" alt="">
+      <img src="../02-assets/svg/red-book-spine.svg" class="red-spine" alt=""
+           style="animation: pullUp .7s cubic-bezier(.5,0,.3,1) .6s both, out .25s ease-in 1.35s forwards">
+    </div>
+    <div class="floor"></div>
+    <!-- 들고 있는 책: 손(뒤) · 표지 · 엄지(앞) -->
+    <div class="held" style="animation: heldIn .8s cubic-bezier(.2,.9,.25,1.15) 1.2s both, heldBob 3s ease-in-out 2.2s infinite alternate">
+      <img src="../02-assets/svg/hand-back.svg" class="hand" alt="">
+      <img src="../02-assets/svg/red-book-cover.svg" class="held-cover" alt="" style="animation: turnFront .6s cubic-bezier(.2,.8,.3,1) 1.5s both">
+      <img src="../02-assets/svg/hand-thumb.svg" class="hand" alt="">
+    </div>
+    <div class="qbubble" style="animation: pop .55s cubic-bezier(.3,1.6,.5,1) 3.15s both, wobble 1.2s ease-in-out 3.7s infinite alternate">?</div>
+    <div class="qdot q1" style="animation: pop .4s cubic-bezier(.3,1.6,.5,1) 3.35s both"></div>
+    <div class="qdot q2" style="animation: pop .4s cubic-bezier(.3,1.6,.5,1) 3.5s both"></div>
+    <div class="sub" style="--a:1.6s;--b:3.0s">어? 이 책…</div>
+    <div class="sub" style="--a:3.0s;--b:5.1s"><em>집에 있었나?</em></div>
+  </section>
+
+  <!-- ───────── S2a 같은 책 두 권 5.0–8.6 ───────── -->
+  <section class="scene" style="--s:5.0s;--e:8.6s;background:#F7F3EC">
+    <div class="blob" style="left:-160px;top:380px;width:620px;height:620px;background:#F5B83D;opacity:.16"></div>
+    <div class="blob" style="right:-200px;top:980px;width:560px;height:560px;background:#E5484D;opacity:.10"></div>
+    <img src="../02-assets/svg/red-book-cover.svg" class="dup dup-l" alt="" style="animation: fromLeft .6s cubic-bezier(.2,.9,.25,1.2) 5.25s both">
+    <img src="../02-assets/svg/red-book-cover.svg" class="dup dup-r" alt="" style="animation: fromRight .6s cubic-bezier(.2,.9,.25,1.2) 5.55s both">
+    <div class="stamp" style="animation: stamp .45s cubic-bezier(.5,0,.4,1.4) 6.55s both">×2</div>
+    <div class="receipt" style="animation: pop .45s cubic-bezier(.3,1.5,.5,1) 7.0s both">🧾 같은 책 · 두 번째 주문</div>
+    <div class="sub" style="--a:5.4s;--b:8.4s">결국 <em>또 샀다</em></div>
+  </section>
+
+  <!-- ───────── S2b 빌린 책 반납 8.3–11.9 (랜딩 문제 2 · 2026-11-19) ───────── -->
+  <section class="scene" style="--s:8.3s;--e:11.9s;background:#F7F3EC">
+    <div class="blob" style="right:-180px;top:300px;width:640px;height:640px;background:#3E7C6A;opacity:.10"></div>
+    <div class="slot"><span>빈자리</span></div>
+    <svg class="trail" viewBox="0 0 1080 1920" width="1080" height="1920">
+      <mask id="trailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+        <path d="M330 960 C 420 600, 760 800, 820 520 S 1000 240, 1220 140" fill="none" stroke="#fff" stroke-width="40" pathLength="1000"
+              style="stroke-dasharray:1000;animation: drawTrail 1.6s cubic-bezier(.45,0,.3,1) 8.7s both"/>
+      </mask>
+      <path d="M330 960 C 420 600, 760 800, 820 520 S 1000 240, 1220 140" fill="none" stroke="#2E5E4E" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 28" mask="url(#trailMask)"/>
+    </svg>
+    <img src="../02-assets/svg/red-book-cover.svg" class="flyer" alt=""
+         style="animation: fly 1.6s cubic-bezier(.45,0,.3,1) 8.7s both">
+    <div class="friend" style="animation: pop .45s cubic-bezier(.3,1.5,.5,1) 10.0s both">읽은 기록: <b>?</b></div>
+    <div class="sub" style="--a:8.6s;--b:11.7s">빌렸던 책, <em>다 읽었나?</em></div>
+  </section>
+
+  <!-- ───────── S2c 올해 몇 권 11.6–15.3 ───────── -->
+  <section class="scene" style="--s:11.6s;--e:15.3s;background:#F7F3EC">
+    <div class="blob" style="left:-200px;top:520px;width:700px;height:700px;background:#F5B83D;opacity:.14"></div>
+    <div class="cal" style="animation: pop .5s cubic-bezier(.3,1.4,.5,1) 11.7s both">
+      <img src="../02-assets/svg/calendar.svg" alt="">
+      <div class="months"><div class="strip" style="animation: flip 1.9s steps(11,end) 12.0s both">
+        <b>1월</b><b>2월</b><b>3월</b><b>4월</b><b>5월</b><b>6월</b><b>7월</b><b>8월</b><b>9월</b><b>10월</b><b>11월</b><b>12월</b>
+      </div></div>
+      <div class="readcount"><small>올해 읽은 책</small><strong style="animation: blink .5s steps(2,end) 13.4s 4 both">?권</strong></div>
+    </div>
+    <div class="sub" style="--a:11.9s;--b:15.1s">올해 몇 권 <em>읽었더라?</em></div>
+  </section>
+
+  <!-- ───────── S3 전환 · 브랜드 15.0–20.3 ───────── -->
+  <section class="scene" style="--s:15.0s;--e:20.3s;background:#F7F3EC">
+    <div class="wipe" style="animation: wipe .7s cubic-bezier(.7,0,.2,1) 15.0s both"></div>
+    <div class="dropgroup" style="animation: shrinkAway .5s cubic-bezier(.5,0,.7,.4) 17.25s both">
+      <div class="plank"></div>
+      <div class="drop" style="left:250px;height:250px;background:#E5484D;animation: drop .55s cubic-bezier(.3,1.35,.5,1) 15.6s both"></div>
+      <div class="drop" style="left:340px;height:310px;background:#F5B83D;animation: drop .55s cubic-bezier(.3,1.35,.5,1) 15.85s both"></div>
+      <div class="drop" style="left:440px;height:220px;background:#2B2F33;animation: drop .55s cubic-bezier(.3,1.35,.5,1) 16.1s both"></div>
+      <div class="drop" style="left:526px;height:280px;background:#F08A24;animation: drop .55s cubic-bezier(.3,1.35,.5,1) 16.35s both"></div>
+      <div class="drop tilt" style="left:640px;height:240px;background:#E8DCC8;animation: dropTilt .6s cubic-bezier(.3,1.35,.5,1) 16.6s both"></div>
+    </div>
+    <div class="brand" style="animation: pop .7s cubic-bezier(.3,1.6,.5,1) 17.45s both">
+      <img src="../02-assets/svg/app-icon.svg" alt="">
+    </div>
+    <div class="wordmark" style="animation: riseIn .6s cubic-bezier(.2,.9,.3,1.1) 17.85s both">Bookself</div>
+    <div class="sparkle" style="left:260px;top:520px;animation: twinkle 1.4s ease-in-out 17.7s both"></div>
+    <div class="sparkle s2" style="left:780px;top:600px;animation: twinkle 1.4s ease-in-out 18.0s both"></div>
+    <div class="sparkle s3" style="left:700px;top:430px;animation: twinkle 1.4s ease-in-out 18.3s both"></div>
+    <div class="sub on-green" style="--a:15.4s;--b:17.0s">그래서 만들었어요</div>
+    <div class="sub on-green" style="--a:17.2s;--b:20.1s"><em>내 책장</em>을 주머니에</div>
+  </section>
+
+  <!-- ───────── S4 해결① 스캔 20.0–29.3 ───────── -->
+  <section class="scene" style="--s:20.0s;--e:29.3s;background:#F7F3EC">
+    <div class="blob" style="left:-220px;top:260px;width:720px;height:720px;background:#3E7C6A;opacity:.10"></div>
+    <div class="blob" style="right:-240px;top:1100px;width:620px;height:620px;background:#F5B83D;opacity:.14"></div>
+    <div class="phone" style="animation: phoneUp .75s cubic-bezier(.2,.9,.25,1.08) 20.0s both">
+      <div class="screen">
+        <div class="scan-ui">
+          <div class="scanbox">
+            <img src="../02-assets/svg/book-back-barcode.svg" class="backcover" alt=""
+                 style="animation: backIn .8s cubic-bezier(.2,.9,.3,1.05) 20.9s both">
+            <div class="frame" style="animation: detected .5s cubic-bezier(.3,1.5,.5,1) 23.55s both">
+              <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            </div>
+            <div class="scanline" style="animation: scan .8s ease-in-out 21.9s 2 alternate both, out .15s 23.5s forwards"></div>
+            <p class="hint">책 뒷면 바코드를 사각형 안에 맞춰 주세요</p>
+          </div>
+          <div class="isbn-btn">ISBN 직접 입력</div>
+        </div>
+        <img src="../02-assets/captures/register--first-success@mobile.png" class="cap" alt=""
+             style="animation: in .3s ease 24.5s both">
+      </div>
+    </div>
+    <div class="confetti" id="confetti" data-t="24.6"></div>
+    <div class="sub" style="--a:20.6s;--b:24.2s">바코드를 <em>비추면</em></div>
+    <div class="sub" style="--a:24.4s;--b:29.1s"><em>스캔 한 번</em>으로 내 서재에</div>
+  </section>
+
+  <!-- ───────── S5 해결② 서점에서 확인 29.0–38.3 ───────── -->
+  <section class="scene" style="--s:29.0s;--e:38.3s;background:#EFE4D2">
+    <img src="../02-assets/svg/bookstore-shelf.svg" class="shelf-bg" alt="">
+    <div class="veil"></div>
+    <div class="phone" style="animation: phoneUp .75s cubic-bezier(.2,.9,.25,1.08) 29.0s both, phoneSide .7s cubic-bezier(.6,0,.3,1) 35.0s forwards">
+      <div class="screen">
+        <img src="../02-assets/captures/search--results@mobile.png" class="cap" alt="">
+        <div class="rowglow" style="animation: in .35s ease 31.7s both"></div>
+        <svg class="circle-mark" viewBox="0 0 600 1299" width="600" height="1299">
+          <ellipse cx="236" cy="371" rx="98" ry="34" fill="none" stroke="#2E5E4E" stroke-width="7" stroke-linecap="round"
+                   pathLength="1000" style="stroke-dasharray:1000;animation: drawMark .55s cubic-bezier(.5,0,.3,1) 31.9s both" transform="rotate(-3 236 371)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="owned-chip" style="animation: pop .55s cubic-bezier(.3,1.6,.5,1) 32.5s both">✓ 이미 서재에 있는 책</div>
+    <!-- 콜백: S2a 의 ×2 도장을 초록 줄로 지운다 -->
+    <div class="nodup" style="animation: pop .5s cubic-bezier(.3,1.5,.5,1) 35.3s both">
+      <img src="../02-assets/svg/red-book-cover.svg" alt=""><img src="../02-assets/svg/red-book-cover.svg" alt="">
+      <div class="stamp small">×2</div>
+      <div class="strike" style="animation: strike .4s cubic-bezier(.5,0,.3,1) 35.95s both"></div>
+    </div>
+    <div class="sub" style="--a:29.6s;--b:32.0s">서점에서 검색하면</div>
+    <div class="sub" style="--a:32.2s;--b:35.0s"><em>이미 내 책</em>인지 바로 알아요</div>
+    <div class="sub" style="--a:35.2s;--b:38.1s">두 번 살 일 없이</div>
+  </section>
+
+  <!-- ───────── S6 해결③ 따로 기록 38.0–46.3 ───────── -->
+  <section class="scene" style="--s:38.0s;--e:46.3s;background:#EEF3F1">
+    <div class="blob" style="left:-200px;top:900px;width:700px;height:700px;background:#2E5E4E;opacity:.08"></div>
+    <div class="chips">
+      <span style="animation: pop .45s cubic-bezier(.3,1.6,.5,1) 38.9s both">📖 읽는 책</span>
+      <span style="animation: pop .45s cubic-bezier(.3,1.6,.5,1) 39.5s both">🏠 내 책</span>
+      <span style="animation: pop .45s cubic-bezier(.3,1.6,.5,1) 40.1s both">🤝 빌린 책</span>
+      <span style="animation: pop .45s cubic-bezier(.3,1.6,.5,1) 40.7s both">🛒 살 책</span>
+    </div>
+    <div class="phone" style="animation: phoneUp .75s cubic-bezier(.2,.9,.25,1.08) 38.0s both">
+      <div class="screen">
+        <img src="../02-assets/captures/books--default@mobile.png" class="cap" alt="">
+        <div class="tabhi" style="animation: tabWalk 2.4s cubic-bezier(.5,0,.3,1) 38.9s both"></div>
+      </div>
+    </div>
+    <div class="sub" style="--a:38.6s;--b:41.8s">내 책 · 빌린 책 · 살 책까지</div>
+    <div class="sub" style="--a:42.0s;--b:46.1s"><em>따로따로</em> 깔끔하게</div>
+  </section>
+
+  <!-- ───────── S7 보상 · 연도별 책장 46.0–53.3 ───────── -->
+  <section class="scene" style="--s:46.0s;--e:53.3s;background:#F7F3EC">
+    <div class="blob" style="right:-220px;top:120px;width:680px;height:680px;background:#F5B83D;opacity:.16"></div>
+    <div class="counter-label" style="animation: riseIn .5s ease 46.2s both">지금까지 모은 책</div>
+    <div class="counter" style="animation: countUp 2.0s cubic-bezier(.3,0,.2,1) 46.5s both"><span class="num"></span><small>권</small></div>
+    <img src="../02-assets/svg/spine-row.svg" class="spines" alt="" style="animation: reveal 2.0s steps(13,end) 46.5s both">
+    <div class="phone small" style="animation: phoneUp .75s cubic-bezier(.2,.9,.25,1.08) 46.2s both">
+      <div class="screen">
+        <img src="../02-assets/captures/history--default@mobile.png" class="cap" alt="" style="transform-origin:30% 62%;animation: zoomShelf 1.8s cubic-bezier(.5,0,.2,1) 49.0s both">
+      </div>
+    </div>
+    <div class="sparkle" style="left:830px;top:200px;animation: twinkle 1.4s ease-in-out 48.5s both"></div>
+    <div class="sparkle s2" style="left:170px;top:300px;animation: twinkle 1.4s ease-in-out 48.8s both"></div>
+    <div class="sub" style="--a:46.6s;--b:48.6s">읽은 만큼</div>
+    <div class="sub" style="--a:48.8s;--b:53.1s"><em>나만의 책장</em>이 쌓여요</div>
+  </section>
+
+  <!-- ───────── S8 엔드 카드 53.0–60.0 ───────── -->
+  <section class="scene" style="--s:53.0s;--e:61s;background:#F7F3EC">
+    <div class="blob" style="left:-240px;top:200px;width:760px;height:760px;background:#3E7C6A;opacity:.10"></div>
+    <div class="blob" style="right:-260px;top:1150px;width:700px;height:700px;background:#F5B83D;opacity:.16"></div>
+    <div class="end-icon" style="animation: pop .7s cubic-bezier(.3,1.6,.5,1) 53.3s both"><img src="../02-assets/svg/app-icon.svg" alt=""></div>
+    <div class="end-word" style="animation: riseIn .6s cubic-bezier(.2,.9,.3,1.1) 53.8s both">Bookself</div>
+    <div class="end-slogan" style="animation: riseIn .6s cubic-bezier(.2,.9,.3,1.1) 54.2s both">책장을 넘어, 나만의 기록</div>
+    <div class="kakao" style="animation: riseIn .6s cubic-bezier(.2,.9,.3,1.1) 55.0s both, nudge .5s ease-in-out 56.4s 2 alternate">
+      <img src="../02-assets/svg/kakao-symbol.svg" alt=""> 카카오로 바로 시작
+    </div>
+    <div class="url" style="animation: riseIn .6s ease 55.5s both">bookself-prototype.vercel.app</div>
+    <div class="sparkle" style="left:690px;top:470px;animation: twinkle 1.4s ease-in-out 57.6s both"></div>
+    <div class="sparkle s3" style="left:330px;top:560px;animation: twinkle 1.4s ease-in-out 57.9s both"></div>
+  </section>
+
+</div>
+<script>
+  // 폭죽 조각 — 결정적 배치 (같은 시드 → 매번 같은 영상)
+  (function () {
+    const box = document.getElementById("confetti"), t0 = parseFloat(box.dataset.t);
+    const colors = ["#2E5E4E", "#E5484D", "#F5B83D", "#F08A24", "#3E7C6A", "#2B2F33"];
+    let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 46; i++) {
+      const p = document.createElement("i");
+      const ang = r() * Math.PI * 2, dist = 260 + r() * 420;
+      p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      p.style.setProperty("--dy", Math.sin(ang) * dist - 160 + "px");
+      p.style.setProperty("--rot", (r() * 720 - 360) + "deg");
+      p.style.background = colors[i % colors.length];
+      p.style.width = 14 + r() * 14 + "px"; p.style.height = 8 + r() * 10 + "px";
+      p.style.animation = `burst ${1.1 + r() * 0.5}s cubic-bezier(.15,.7,.3,1) ${t0 + r() * 0.15}s both`;
+      box.appendChild(p);
+    }
+  })();
+</script>
+</body>
+</html>

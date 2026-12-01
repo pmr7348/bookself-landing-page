@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="330" viewBox="0 0 380 330" fill="none">
+<!-- VS-02 엄지 펼침(휴대폰 앞 겹) 380×330 · 누르는 점 (97,91) · 축 = 수평에서 38° 아래 · 오른쪽(W9 2차) · 그림 안 정지 기울기 -->
+<circle cx="300" cy="250" r="62" fill="#F2C4A0"/><path d="M340 203 A62 62 0 0 1 310 311 A54 54 0 0 0 340 203 Z" fill="#E9B48E"/><g transform="rotate(-52 300 250)"><rect x="248" y="-50" width="104" height="300" rx="52" fill="#F2C4A0"/><rect x="318" y="-36" width="32" height="272" rx="16" fill="#E9B48E"/><rect x="270" y="-38" width="58" height="66" rx="24" fill="#F7D3B4"/><rect x="278" y="-30" width="20" height="14" rx="7" fill="#FFFFFF" fill-opacity=".45"/><rect x="266" y="96" width="60" height="7" rx="3.5" fill="#E0A882"/></g>
+</svg>

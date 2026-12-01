@@ -1,0 +1,240 @@
+{
+ "tag": "a",
+ "vps": {
+  "360x800": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      3
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      3
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      3
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      3
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      3
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      3
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      3
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      3
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      3
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      3
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  },
+  "1440x900": {
+   "errors": [],
+   "pinned": true,
+   "stepDescLines": {
+    "0": {
+     "lines": [
+      2
+     ],
+     "phone": "register--default",
+     "tab": ""
+    },
+    "1": {
+     "lines": [
+      2
+     ],
+     "phone": "register--first-success",
+     "tab": ""
+    },
+    "2": {
+     "lines": [
+      2
+     ],
+     "phone": "register--bulk-select--bulk-status-sheet",
+     "tab": ""
+    },
+    "3": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results",
+     "tab": ""
+    },
+    "4": {
+     "lines": [
+      2
+     ],
+     "phone": "register--already-registered",
+     "tab": ""
+    },
+    "5": {
+     "lines": [
+      2
+     ],
+     "phone": "search--results-not-owned--book-manage-sheet",
+     "tab": ""
+    },
+    "6": {
+     "lines": [
+      3
+     ],
+     "phone": "books--book-manage",
+     "tab": ""
+    },
+    "7": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default",
+     "tab": "내 책"
+    },
+    "8": {
+     "lines": [
+      3
+     ],
+     "phone": "books--borrowed-tab",
+     "tab": "빌린 책"
+    },
+    "9": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-dialog",
+     "tab": "빌린 책"
+    },
+    "10": {
+     "lines": [
+      3
+     ],
+     "phone": "books--default--return-record-step-filled",
+     "tab": "빌린 책"
+    },
+    "11": {
+     "lines": [
+      3
+     ],
+     "phone": "books--wish-tab",
+     "tab": "사고 싶은 책"
+    },
+    "12": {
+     "lines": [
+      2
+     ],
+     "phone": "history--default",
+     "tab": ""
+    },
+    "13": {
+     "lines": [
+      2
+     ],
+     "phone": "history--memos",
+     "tab": ""
+    }
+   },
+   "videoBlock": false,
+   "hscroll": 0,
+   "links": [
+    "이용약관 https://bookself-prototype.vercel.app/legal?tab=terms",
+    "개인정보 처리방침 https://bookself-prototype.vercel.app/legal?tab=privacy",
+    "의견 남기기 https://bookself-prototype.vercel.app/feedback"
+   ],
+   "trust": [
+    "카카오 계정으로 바로 시작",
+    "책 정보는 카카오 · 예스24 기반",
+    "내 기록은 나만 볼 수 있어요",
+    "회원탈퇴하면 기록이 모두 지워져요"
+   ]
+  }
+ },
+ "checks": {}
+}

@@ -1,0 +1,16 @@
+/* 무늬 타일 (명세 2판 2-2) — 3:4 · 모서리 r6 · 정지 기울기(E15 · 애니메이션 없음) */
+.root {
+  position: absolute;
+  z-index: var(--bl-z-back); /* token-exception: E8′ */
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--seed-radius-r6);
+  overflow: hidden;
+  rotate: var(--tilt, 0deg); /* token-exception: E15 — 정지 값 */
+  pointer-events: none;
+}
+.root img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

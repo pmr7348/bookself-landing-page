@@ -1,0 +1,272 @@
+const SERVICE_URL = "https://bookself-prototype.vercel.app";
+const LINKS = {
+  start: SERVICE_URL,
+  terms: `${SERVICE_URL}/legal`,
+  // (가) T03
+  privacy: `${SERVICE_URL}/legal`,
+  // (가) T03
+  feedback: `${SERVICE_URL}/feedback`
+  // (가) T04
+};
+const COMMON = {
+  brand: "Bookself",
+  // C-01
+  skip: "\uBCF8\uBB38\uC73C\uB85C \uAC74\uB108\uB6F0\uAE30",
+  // C-03
+  toTop: "\uB9E8 \uC704\uB85C",
+  // 맨 위로 버튼 화면 읽기 이름 (각성 님 2026-11-18)
+  kakao: "\uCE74\uCE74\uC624\uB85C \uBC14\uB85C \uC2DC\uC791",
+  // C-40
+  kakaoBusy: "Bookself\uB85C \uC774\uB3D9\uD558\uACE0 \uC788\uC5B4\uC694",
+  // C-43
+  example: "\uC608\uC2DC \uD654\uBA74",
+  // L1-11 · L2-31 · L3-05 · L4-23
+  exampleNote: "\uC571 \uD654\uBA74\uC740 \uC608\uC2DC\uC608\uC694. \uCC45 \uC81C\uBAA9\uACFC \uAE08\uC561\uC740 \uC2E4\uC81C\uC640 \uAD00\uACC4\uC5C6\uC5B4\uC694.",
+  // L3-06
+  footerNav: "\uC11C\uBE44\uC2A4 \uC548\uB0B4",
+  // C-50
+  footer: [
+    // W4 Q8 — 서비스 화면 이름과 같게 (링크 이름 = 도착지 이름)
+    { label: "\uC774\uC6A9\uC57D\uAD00", href: LINKS.terms },
+    { label: "\uAC1C\uC778\uC815\uBCF4 \uCC98\uB9AC\uBC29\uCE68", href: LINKS.privacy },
+    { label: "\uC758\uACAC \uB0A8\uAE30\uAE30", href: LINKS.feedback }
+  ],
+  domain: "bookself-prototype.vercel.app",
+  // C-56
+  copyright: "\xA9 2026 Bookself",
+  // C-57 (가) T05
+  slogan: "\uCC45\uC7A5\uC744 \uB118\uC5B4, \uB098\uB9CC\uC758 \uAE30\uB85D"
+  // L4-43
+};
+const CHAPTER_TOTAL = "04";
+const CHAPTERS = [
+  { no: "01", name: "\uBC30\uACBD \uBC0F \uBB38\uC81C\uC815\uC758" },
+  // C-20
+  { no: "02", name: "\uD398\uB974\uC18C\uB098" },
+  // C-21
+  { no: "03", name: "\uC194\uB8E8\uC158" },
+  // C-22
+  { no: "04", name: "\uAE30\uB300\uD6A8\uACFC \uBC0F \uAC00\uCE58" }
+  // C-23
+];
+const HERO = {
+  title: ["\uADF8 \uCC45,", "\uC9D1\uC5D0 \uC788\uB358\uAC00?"],
+  // L1-01 — 둘째 줄 초록
+  slogan: "\uCC45\uC7A5\uC744 \uB118\uC5B4, \uB098\uB9CC\uC758 \uAE30\uB85D",
+  // L1-02
+  cue: "\uC544\uB798\uB85C \uB0B4\uB824 \uBCF4\uC138\uC694",
+  // L1-05 (화면 높이 ≥ 700)
+  stageAlt: ""
+  // W9 문구 1차 2 — 큰 문장이 뜻을 맡음 (C-70)
+};
+const PROBLEM = {
+  title: ["\uCC45\uC774 \uB9CE\uC744\uC218\uB85D", "\uC0DD\uAE30\uB294 \uC77C"],
+  // L1-21
+  listLabel: "\uCC45\uC774 \uB9CE\uC744\uC218\uB85D \uC0DD\uAE30\uB294 \uC77C \uC138 \uAC00\uC9C0",
+  // L1-22
+  thoughtLead: "\uC18D\uB9C8\uC74C:",
+  // L1-38
+  rowLabel: "\uBB38\uC81C",
+  // W5 v2 V2-10 (라벨 줄 aria-hidden)
+  backgroundLabel: "\uBC30\uACBD",
+  // W5 v2 V2-13 (읽힘)
+  items: [
+    { no: "01", thought: "\uACB0\uAD6D \uB610 \uC0C0\uB2E4", title: ["\uAC19\uC740 \uCC45\uC744 \uB610 \uC0AC\uC694"], desc: "\uC9D1\uC5D0 \uC788\uB294\uC9C0 \uBAB0\uB77C\uC11C \uC11C\uC810\uC5D0\uC11C \uD55C \uBC88 \uB354 \uC0AC\uAC8C \uB3FC\uC694.", img: "problem-1-double", alt: "\uB098\uB780\uD788 \uB193\uC778 \uB611\uAC19\uC740 \uBE68\uAC04 \uCC45 \uB450 \uAD8C" },
+    { no: "02", thought: "\uBE4C\uB838\uB358 \uCC45, \uB2E4 \uC77D\uC5C8\uB098?", title: ["\uBE4C\uB9B0 \uCC45\uC740 \uBC18\uB0A9\uD558\uBA74", "\uAE30\uC5B5\uC5D0\uC11C\uB3C4\xA0\uC0AC\uB77C\uC838\uC694"], desc: "\uB0B4 \uCC45\uACFC \uC11E\uC5EC \uC788\uB2E4\uAC00 \uB3C4\uC11C\uAD00\uC73C\uB85C \uB3CC\uC544\uAC00\uBA74, \uC77D\uC5C8\uB294\uC9C0\uB3C4 \uAE08\uC138 \uC78A\uC5B4\uC694.", img: "problem-2-lent", alt: "\uC810\uC120\uC744 \uB530\uB77C \uB0A0\uC544\uAC00\uB294 \uCC45\uACFC \uCC45\uC7A5\uC5D0 \uB0A8\uC740 \uBE48\uC790\uB9AC" },
+    { no: "03", thought: "\uC62C\uD574 \uBA87 \uAD8C \uC77D\uC5C8\uB354\uB77C?", title: ["\uC77D\uC740 \uAE30\uB85D\uC774", "\uB0A8\uC9C0 \uC54A\uC544\uC694"], desc: "\uBA54\uBAA8\uC7A5 \xB7 \uC5D1\uC140 \xB7 \uC0AC\uC9C4\uCCA9\uC5D0 \uD769\uC5B4\uC838 \uC788\uC5B4\uC694.", img: "problem-3-calendar", alt: "\uBB3C\uC74C\uD45C\uAC00 \uC801\uD78C \uB2EC\uB825\uACFC \uD769\uC5B4\uC9C4 \uBA54\uBAA8 \xB7 \uD45C \xB7 \uC0AC\uC9C4" }
+  ],
+  closing: ["\uCC45\uC7A5\uC740 \uB298\uC5B4\uB098\uB294\uB370", "\uAE30\uB85D\uC740 \uD750\uB824\uC838\uC694"],
+  // C-30
+  background: ["\uB3C5\uC11C \uC571\uC740 \uB300\uBD80\uBD84", "\uC77D\uC740 \uCC45\uC744 \uAE30\uB85D\uD574\uC694.", "\uADF8\uB798\uC11C \uC9C0\uAE08 \uB0B4\xA0\uCC45\uC7A5\uC5D0", "\uBB34\uC5C7\uC774 \uC788\uB294\uC9C0\uB294 \uC54C\uAE30\xA0\uC5B4\uB824\uC6CC\uC694."]
+  // L1-40 — 3판: 한 문단으로 이어 씀(W5 v3)
+};
+const PERSONA = {
+  title: ["\uC774 \uC911\uC5D0 \uB098\uC640 \uB2EE\uC740", "\uC0AC\uB78C\uC774 \uC788\uB098\uC694?"],
+  // L2-02 — W5 v2 2줄 균형안
+  virtual: "\uC138 \uC0AC\uB78C \uBAA8\uB450 \uAC00\uC0C1\uC758 \uC778\uBB3C\uC774\uC5D0\uC694.",
+  // L2-03
+  virtualBadge: "\uAC00\uC0C1\uC758 \uC778\uBB3C",
+  chipsLabel: "\uB098\uC640 \uB2EE\uC740 \uC0AC\uB78C \uACE0\uB974\uAE30",
+  // L2-04
+  pain: "\uBD88\uD3B8",
+  // L2-14
+  want: "\uC6D0\uD558\uB294 \uAC83",
+  // L2-16
+  link: "\uC194\uB8E8\uC158\uC5D0\uC11C \uBCF4\uAE30",
+  // L2-18
+  people: [
+    {
+      id: "jimin",
+      chip: "\uC218\uC9D1\uD615 \uB3C5\uC790",
+      name: "\uC11C\uC810 \uC55E\uC758 \uC9C0\uBBFC",
+      intro: "30\uB300 \uC9C1\uC7A5\uC778 \xB7 \uC9D1\uC5D0 \uCC45 400\uAD8C \xB7 \uC8FC\uB9D0\uB9C8\uB2E4 \uC11C\uC810",
+      thought: "\uC774 \uCC45\u2026 \uC9D1\uC5D0 \uC788\uC5C8\uB098?",
+      pain: "\uAC19\uC740 \uCC45\uC744 \uB450 \uBC88 \uC0C0\uC5B4\uC694. \uBAA9\uB85D\uC744 \uC5D1\uC140\uC5D0 \uC801\uB2E4\uAC00 \uADF8\uB9CC\uB480\uC5B4\uC694.",
+      want: "\uC11C\uC810\uC5D0\uC11C \uBC14\uB85C \uD655\uC778\uD558\uACE0, \uCC45\uC7A5\uC740 \uC2A4\uCE94\uC73C\uB85C \uC815\uB9AC\uD558\uACE0 \uC2F6\uC5B4\uC694.",
+      linkHint: "1\uB2E8\uACC4 \xB7 \uBC14\uCF54\uB4DC\uB97C \uBE44\uCD94\uBA74 \uB05D",
+      // W5 v2 V2-70
+      target: "solution-1",
+      img: "persona-1-collector",
+      imgAlt: "\uCC45\uC774 \uBE7D\uBE7D\uD55C \uCC45\uC7A5\uC5D0\uC11C \uBC18\uCBE4 \uBE60\uC9C4 \uBE68\uAC04 \uCC45\uACFC \uBB3C\uC74C\uD45C"
+    },
+    {
+      id: "hyunwoo",
+      chip: "\uB300\uC5EC\uD615 \uB3C5\uC790",
+      name: "\uB3C4\uC11C\uAD00 \uB2E8\uACE8 \uD604\uC6B0",
+      intro: "20\uB300 \uB300\uD559\uC6D0\uC0DD \xB7 \uD55C \uB2EC\uC5D0 \uB3C4\uC11C\uAD00\xA0\uCC45\xA06~8\uAD8C",
+      thought: "\uC774\uAC70 \uBC18\uB0A9\uD588\uB098? \uC77D\uAE34 \uD588\uB098?",
+      pain: "\uBE4C\uB9B0 \uCC45\uACFC \uB0B4 \uCC45\uC774 \uC11E\uC5EC\uC11C \uAE30\uB85D\uC774 \uC790\uAFB8 \uB04A\uACA8\uC694.",
+      want: "\uB300\uC5EC\uC911\uC778 \uCC45\uB3C4, \uC77D\uACE0 \uBC18\uB0A9\uD55C \uCC45\uB3C4 \uD55C\uACF3\uC5D0 \uB0A8\uAE30\uACE0 \uC2F6\uC5B4\uC694.",
+      linkHint: "3\uB2E8\uACC4 \xB7 \uBE4C\uB9B0 \uCC45\uC744 \uB530\uB85C",
+      // W5 v2 V2-71
+      target: "solution-3-borrowed",
+      img: "persona-2-borrower",
+      imgAlt: "\uCCAD\uAD6C\uAE30\uD638 \uB760\uB97C \uBD99\uC778 \uB3C4\uC11C\uAD00 \uCC45 \uB354\uBBF8 \uC0AC\uC774\uC5D0 \uC11E\uC778 \uB0B4 \uCC45 \uB450 \uAD8C\uACFC, \u300C\uC77D\uC5C8\uC5B4\uC694\u300D\uC5D0 \uCCB4\uD06C\uD55C \u300C\uB2E4\xA0\uC77D\uC73C\uC168\uB098\uC694?\u300D\u2060 \uCE74\uB4DC"
+    },
+    {
+      id: "sua",
+      chip: "\uACC4\uD68D\uD615 \uB3C5\uC790",
+      name: "\uC7A5\uBC14\uAD6C\uB2C8\uC758 \uC218\uC544",
+      intro: "30\uB300 \xB7 \uC0AC\uACE0 \uC2F6\uC740 \uCC45\uC740 \uCEA1\uCC98\uB85C \uBAA8\uC544 \uB460",
+      thought: "\uC0AC\uACE0 \uC2F6\uC740 \uCC45 \uB2E4 \uD569\uCE58\uBA74 \uC5BC\uB9C8\uC9C0?",
+      pain: "\uCEA1\uCC98\uAC00 \uC0AC\uC9C4\uCCA9\uC5D0 \uD769\uC5B4\uC838\uC11C \uB2E4\uC2DC \uCC3E\uC9C0 \uBABB\uD574\uC694.",
+      want: "\uC0B4 \uCC45\uC744 \uBAA8\uC544 \uB450\uACE0 \uD569\uACC4 \uAE08\uC561\uC744 \uBCF4\uACE0 \uC2F6\uC5B4\uC694.",
+      linkHint: "3\uB2E8\uACC4 \xB7 \uC0B4 \uCC45\uC744 \uB530\uB85C",
+      // W5 v2 V2-72
+      target: "solution-3-wish",
+      img: "persona-3-planner",
+      imgAlt: "\uACB9\uCCD0 \uB193\uC778 \uD734\uB300\uD3F0 \uCEA1\uCC98 \uC138 \uC7A5\uACFC \uD569\uACC4 \uD45C"
+    }
+  ]
+};
+const SOLUTION = {
+  kicker: "\uADF8\uB798\uC11C \uB9CC\uB4E4\uC5C8\uC5B4\uC694",
+  // L3-02
+  title: ["\uB0B4 \uCC45\uC7A5\uC744", "\uC8FC\uBA38\uB2C8\uC5D0"],
+  // C-32 (영상 자막 #7) — 360에서 디스플레이 크기로 들어가는 짧은 문장 (W8 맞춤)
+  summary: ["\uC2A4\uCE94 \uD55C \uBC88\uC73C\uB85C \uB4F1\uB85D\uD558\uACE0,", "\uC18C\uC720\uC640 \uB3C5\uC11C\uB97C \uB530\uB85C \uAE30\uB85D\uD574\uC694."],
+  // L3-03 (PRD ③ 한 줄 요약) — 큰 문장 아래 보조 줄
+  stepsLabel: "Bookself\uB97C \uC4F0\uB294 \uB124 \uB2E8\uACC4",
+  // L3-04
+  stepRead: (n) => `${n}\uB2E8\uACC4, `,
+  // W5 v2 V2-42 — 단계 제목 앞 화면 읽기 전용
+  steps: [
+    { title: ["\uBC14\uCF54\uB4DC\uB97C \uBE44\uCD94\uBA74 \uB05D"], desc: "\uCC45 \uB4B7\uBA74 \uBC14\uCF54\uB4DC\uB97C \uC2A4\uCE94\uD558\uBA74 \uB3C4\uC11C \uC815\uBCF4\uAC00 \uC790\uB3D9\uC73C\uB85C \uCC44\uC6CC\uC838\uC694. \uCC45\uC7A5 \uC55E\uC5D0\uC11C \uC5F0\uC18D\uC73C\uB85C \uC2A4\uCE94\uD574 \uC5EC\uB7EC \uAD8C\uC744 \uD55C\xA0\uBC88\uC5D0 \uB4F1\uB85D\uD560 \uC218\uB3C4 \uC788\uC5B4\uC694." },
+    { title: ["\uC11C\uC810\uC5D0\uC11C \uBC14\uB85C \uD655\uC778"], desc: "\uC81C\uBAA9\uC744 \uAC80\uC0C9\uD558\uBA74 \u300C\uC11C\uC7AC\uC5D0\xA0\uC788\uB294\xA0\uCC45\u300D\u2060\uACFC \u300C\uC11C\uC7AC\uC5D0\xA0\uC5C6\uB294\xA0\uCC45\u300D\u2060\uC73C\uB85C \uB098\uB220 \uBCF4\uC5EC \uC918\uC694. \uC774\uBBF8 \uC788\uB294 \uCC45\uC774\uBA74 \uC0AC\uC9C0 \uC54A\uC73C\uBA74 \uB3FC\uC694." },
+    { title: ["\uB0B4 \uCC45 \xB7 \uBE4C\uB9B0 \uCC45 \xB7", "\uC0B4 \uCC45\uC744 \uB530\uB85C"], desc: "\uC18C\uC720\uC640 \uB3C5\uC11C \uC0C1\uD0DC\uB97C \uB530\uB85C \uAE30\uB85D\uD574\uC694. \uBE4C\uB9B0 \uCC45\uC740 \uBC18\uB0A9\uD560\xA0\uB54C \u300C\uB2E4\xA0\uC77D\uC73C\uC168\uB098\uC694?\u300D\u2060\uB9CC \uB2F5\uD558\uBA74 \uAE30\uB85D\uC774 \uB0A8\uC544\uC694." },
+    { title: ["\uC313\uC774\uB294 \uB098\uB9CC\uC758 \uCC45\uC7A5"], desc: "\uC5F0\uB3C4\uBCC4\uB85C \uB4F1\uB85D\uD55C \uCC45\uACFC \uC815\uAC00 \uAE30\uC900 \uB204\uC801 \uAE08\uC561\uC744 \uCC45\uC7A5\xA0\uBAA8\uC591\uC73C\uB85C \uB3CC\uC544\uBD10\uC694." }
+  ],
+  // 9장면 — W2 L10 ~ L13 (스캔 · 첫 등록 · 일괄 상태 / 검색 2 / 관리 시트 · 칩 · 반납 / 히스토리)
+  scenes: [
+    { step: 0, id: "solution-1", screen: "register--default", overlay: true, alt: "\uCC45 \uB4B7\uBA74 \uBC14\uCF54\uB4DC\uB97C \uC0AC\uAC01\uD615 \uC548\uC5D0 \uB9DE\uCD94\uB294 \uC2A4\uCE94 \uD654\uBA74" },
+    { step: 0, screen: "register--first-success", alt: "\uCCAB \uCC45\uC744 \uB4F1\uB85D\uD55C \uB4A4 \u300C\uC11C\uC7AC\uC758 \uCCAB \uCC45\uC774 \uC0DD\uACBC\uC5B4\uC694!\u300D\u2060\uAC00 \uB72C \uC644\uB8CC \uD654\uBA74" },
+    { step: 0, screen: "register--bulk-select--bulk-status-sheet", alt: "\uC2A4\uCE94\uD55C \uC138 \uAD8C\uC744 \uACE8\uB77C \uD55C \uBC88\uC5D0 \uC0C1\uD0DC\uB97C \uC815\uD558\uB294 \uD654\uBA74" },
+    { step: 1, id: "solution-2", screen: "search--results", alt: "\u300C\uACE0\uC804\u300D \uAC80\uC0C9 \uACB0\uACFC\uAC00 \uC11C\uC7AC\uC5D0 \uC788\uB294 \uCC45 3\uAD8C\uACFC \uC11C\uC7AC\uC5D0 \uC5C6\uB294 \uCC45 3\uAD8C\uC73C\uB85C \uB098\uB25C \uD654\uBA74" },
+    { step: 1, screen: "search--results-not-owned--book-manage-sheet", alt: "\uC11C\uC7AC\uC5D0 \uC5C6\uB294 \uCC45\uC744 \uB20C\uB7EC \uC18C\uC720 \uC0C1\uD0DC\uB97C \uACE0\uB974\uBA74 \uBC14\uB85C \uB4F1\uB85D\uB418\uB294 \uCC3D" },
+    { step: 2, id: "solution-3", screen: "books--default--book-manage-sheet", alt: "\uD55C \uAD8C\uC758 \uC18C\uC720 \uC0C1\uD0DC\uC640 \uB3C5\uC11C \uC0C1\uD0DC, \uD615\uC2DD\uC744 \uB530\uB85C \uACE0\uB974\uB294 \uCC3D" },
+    { step: 2, chips: true, screen: "books--default", alt: "" },
+    { step: 2, screen: "books--default--return-dialog", alt: "\uBE4C\uB9B0 \uCC45\uC744 \uBC18\uB0A9\uD560 \uB54C \u300C\uB2E4 \uC77D\uC73C\uC168\uB098\uC694?\u300D\u2060\uB97C \uBB3B\uACE0 \uC77D\uC5C8\uC5B4\uC694 \xB7 \uC548 \uC77D\uC5C8\uC5B4\uC694\uB97C \uACE0\uB974\uB294 \uCC3D" },
+    { step: 3, id: "solution-4", screen: "history--default", alt: "\uCD1D \uB4F1\uB85D 13\uAD8C\uACFC \uC815\uAC00 \uAE30\uC900 \uB204\uC801 \uAE08\uC561, 2025\uB144 \uCC45\uC7A5\uC774 \uBCF4\uC774\uB294 \uD788\uC2A4\uD1A0\uB9AC \uD654\uBA74" }
+  ],
+  ownTabs: [
+    { id: "own", label: "\uB0B4 \uCC45", screen: "books--default", alt: "\uB0B4 \uCC45 \uD0ED\uC5D0\uC11C \uC77D\uAE30 \uC804 \xB7 \uC77D\uB294 \uC911 \xB7 \uC77D\uC74C \xB7 \uC5C6\uC9C0\uB9CC \uC77D\uC74C\uC73C\uB85C \uAC78\uB7EC \uBCF4\uB294 \uB0B4 \uCC45 8\uAD8C \uBAA9\uB85D \uD654\uBA74" },
+    { id: "borrowed", label: "\uBE4C\uB9B0 \uCC45", screen: "books--borrowed-tab", alt: "\uBE4C\uB9B0 \uCC45 \uD0ED\uC5D0 \uB300\uC5EC\uC911\uC778 \uCC45 \uB450 \uAD8C\uC774 \uBCF4\uC774\uB294 \uD654\uBA74" },
+    { id: "wish", label: "\uC0B4 \uCC45", screen: "books--wish-tab", alt: "\uC0B4 \uCC45 \uBAA9\uB85D\uACFC \uC815\uAC00 \uD569\uACC4\uAC00 \uBCF4\uC774\uB294 \uD654\uBA74" }
+  ],
+  ownTabsLabel: "\uC18C\uC720 \uC0C1\uD0DC",
+  difference: { lines: ["\uB2E4\uB978 \uB3C5\uC11C \uC571\uC774", "\uC77D\uC740 \uCC45\uC744 \uAE30\uB85D\uD55C\uB2E4\uBA74,", "Bookself\uB294", "\uC9C0\uAE08 \uB0B4 \uCC45\uC7A5\uC744 \uAE30\uB85D\uD574\uC694"], wideJoin: [1, 3], strong: ["\uC77D\uC740 \uCC45", "\uC9C0\uAE08 \uB0B4 \uCC45\uC7A5"] },
+  // L3-40 · 41 — 3판 모바일 4줄 · 1024+ 2줄 (W2 v3 C-3)
+  video: {
+    title: "60\uCD08\uB85C \uBCF4\uB294 Bookself",
+    // L3-50
+    tag: "\uC18C\uAC1C \uC601\uC0C1",
+    // W5 v2 V2-31 (aria-hidden)
+    label: "Bookself \uC18C\uAC1C \uC601\uC0C1, 60\uCD08",
+    // L3-51
+    soundOn: "\uC18C\uB9AC \uCF1C\uAE30",
+    // L3-52
+    soundOff: "\uC18C\uB9AC \uB044\uAE30",
+    // L3-53
+    play: "\uC601\uC0C1 \uC7AC\uC0DD",
+    // W9 문구 2차 7 — ▶ 상태는 모두 같은 이름
+    pause: "\uC601\uC0C1 \uC77C\uC2DC\uC815\uC9C0",
+    caption: "\uC601\uC0C1 \uC18D \uC571 \uD654\uBA74\uB3C4 \uC608\uC2DC \uD654\uBA74\uC774\uC5D0\uC694.",
+    // L3-57
+    loading: "\uC601\uC0C1\uC744 \uBD88\uB7EC\uC624\uACE0 \uC788\uC5B4\uC694",
+    // L3-58
+    error: "\uC601\uC0C1\uC744 \uC7AC\uC0DD\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694",
+    // L3-59
+    retry: "\uB2E4\uC2DC \uC2DC\uB3C4",
+    // L3-60
+    replay: "\uC601\uC0C1 \uB2E4\uC2DC \uBCF4\uAE30",
+    // W9 문구 1차 17
+    transcriptOpen: "\uC601\uC0C1 \uB0B4\uC6A9 \uAE00\uB85C \uBCF4\uAE30",
+    // L3-63
+    transcript: [
+      "\uC5B4? \uC774 \uCC45\u2026 \uC9D1\uC5D0 \uC788\uC5C8\uB098?",
+      "\uACB0\uAD6D \uB610 \uC0C0\uB2E4",
+      "\uBE4C\uB838\uB358 \uCC45, \uB2E4 \uC77D\uC5C8\uB098?",
+      // 영상 #4 다시 렌더 (2026-11-19 · assets/processed/promo-video)
+      "\uC62C\uD574 \uBA87 \uAD8C \uC77D\uC5C8\uB354\uB77C?",
+      "\uADF8\uB798\uC11C \uB9CC\uB4E4\uC5C8\uC5B4\uC694",
+      "\uB0B4 \uCC45\uC7A5\uC744 \uC8FC\uBA38\uB2C8\uC5D0",
+      "\uBC14\uCF54\uB4DC\uB97C \uBE44\uCD94\uBA74 \uC2A4\uCE94 \uD55C \uBC88\uC73C\uB85C \uB0B4 \uC11C\uC7AC\uC5D0",
+      "\uC11C\uC810\uC5D0\uC11C \uAC80\uC0C9\uD558\uBA74 \uC774\uBBF8 \uB0B4 \uCC45\uC778\uC9C0 \uBC14\uB85C \uC54C\uC544\uC694",
+      "\uB450 \uBC88 \uC0B4 \uC77C \uC5C6\uC774",
+      "\uB0B4 \uCC45 \xB7 \uBE4C\uB9B0 \uCC45 \xB7 \uC0B4 \uCC45\uAE4C\uC9C0 \uB530\uB85C\uB530\uB85C \uAE54\uB054\uD558\uAC8C",
+      // 영상 #13 다시 렌더 (2026-11-19)
+      "\uC77D\uC740 \uB9CC\uD07C \uB098\uB9CC\uC758 \uCC45\uC7A5\uC774 \uC313\uC5EC\uC694",
+      "Bookself \xB7 \uCC45\uC7A5\uC744 \uB118\uC5B4, \uB098\uB9CC\uC758 \uAE30\uB85D"
+    ]
+  }
+};
+const VALUE = {
+  title: ["\uB3C8\uACFC \uC2DC\uAC04\uC740 \uC544\uB07C\uACE0,", "\uAE30\uB85D\uC740 \uB0A8\uACA8\uC694"],
+  // L4-02
+  listLabel: "Bookself\uB85C \uC5BB\uB294 \uC138 \uAC00\uC9C0",
+  // L4-03
+  items: [
+    { word: "\uB3C8", title: "\uAC19\uC740 \uCC45\uC744 \uB450 \uBC88 \uC0AC\uC9C0\xA0\uC54A\uC544\uC694", desc: "\uC11C\uC810\uC5D0\uC11C \uAC80\uC0C9 \uD55C \uBC88\uC774\uBA74 \uC774\uBBF8 \uAC00\uC9C4\xA0\uCC45\uC778\uC9C0 \uC54C\xA0\uC218\xA0\uC788\uC5B4\uC694.", crop: "value-money", alt: "\uC11C\uC7AC\uC5D0 \uC788\uB294 \uCC45 3\uAD8C \xB7 \uC11C\uC7AC\uC5D0 \uC5C6\uB294 \uCC45 3\uAD8C\uC73C\uB85C \uB098\uB25C \uAC80\uC0C9 \uD0ED" },
+    { word: "\uC2DC\uAC04", title: "\uC815\uB9AC\uB294 \uC2A4\uCE94\uC73C\uB85C \uB05D\uB098\uC694", desc: "\uC5D1\uC140\uC5D0 \uC81C\uBAA9\uC744 \uC62E\uACA8 \uC801\uC9C0 \uC54A\uC544\uB3C4 \uB3FC\uC694.", crop: "value-time", alt: "\uCC45 \uC138 \uAD8C\uC744 \uD55C \uBC88\uC5D0 \uB4F1\uB85D\uD588\uB2E4\uB294 \uC644\uB8CC \uD654\uBA74" },
+    { word: "\uAE30\uB85D", title: "\uC77D\uC740 \uB9CC\uD07C \uC313\uC5EC\uC694", desc: "\uBE4C\uB838\uB2E4\uAC00 \uB2E4 \uC77D\uACE0 \uBC18\uB0A9\uD55C \uCC45\uB3C4 \u300C\uC5C6\uC9C0\uB9CC\xA0\uC77D\uC74C\u300D\u2060\uC73C\uB85C \uB0A8\uC544\uC694.", crop: "value-record", alt: "2025\uB144\uC5D0 \uB4F1\uB85D\uD55C \uCC45\uB4E4\uC774 \uCC45\uB4F1\uC73C\uB85C \uAF42\uD78C \uC5F0\uB3C4\uBCC4 \uCC45\uC7A5" }
+  ]
+};
+const CLOSING = {
+  title: ["\uC624\uB298 \uCC45\uC7A5 \uC55E\uC5D0\uC11C", "\uC138 \uAD8C\uB9CC \uC2A4\uCE94\uD574 \uBCF4\uC138\uC694"],
+  // 3판: 모든 폭 2줄 (W2 v3 C-3) // L4-40
+  trustLabel: "\uC2DC\uC791 \uC804\uC5D0 \uC54C\uC544 \uB458 \uAC83",
+  // L4-30
+  trust: [
+    { icon: "trust-kakao", text: "\uCE74\uCE74\uC624 \uACC4\uC815\uC73C\uB85C \uBC14\uB85C \uC2DC\uC791" },
+    { icon: "trust-book", text: "\uCC45 \uC815\uBCF4\uB294 \uCE74\uCE74\uC624 \uCC45 \uAC80\uC0C9 \uAE30\uBC18" },
+    { icon: "trust-lock", text: "\uB0B4 \uAE30\uB85D\uC740 \uB098\uB9CC \uBCFC \uC218 \uC788\uC5B4\uC694" },
+    { icon: "trust-delete", text: "\uD68C\uC6D0\uD0C8\uD1F4\uD558\uBA74 \uAE30\uB85D\uC774 \uBAA8\uB450 \uC9C0\uC6CC\uC838\uC694" }
+  ]
+};
+const shot = (name) => ({
+  src: `/assets/screens/${name}@1x.webp`,
+  srcSet: `/assets/screens/${name}@1x.webp 1x, /assets/screens/${name}@2x.webp 2x`
+});
+const crop = (name) => ({
+  src: `/assets/crops/${name}@1x.webp`,
+  srcSet: `/assets/crops/${name}@1x.webp 1x, /assets/crops/${name}@2x.webp 2x`
+});
+const illust = (name) => `/assets/illust/${name}.svg`;
+const icon = (name) => `/assets/illust/icons/${name}.svg`;
+export {
+  CHAPTERS,
+  CHAPTER_TOTAL,
+  CLOSING,
+  COMMON,
+  HERO,
+  LINKS,
+  PERSONA,
+  PROBLEM,
+  SERVICE_URL,
+  SOLUTION,
+  VALUE,
+  crop,
+  icon,
+  illust,
+  shot
+};

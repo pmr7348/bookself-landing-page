@@ -1,0 +1,190 @@
+/* 소개 영상 · 맨 위로 — 시안 A 스타일에서 옮김 (2026-11-19 A 정리) */
+
+.edNo {
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--seed-color-fg-neutral-muted);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+}
+.video {
+  --vw: min(calc(100vw - var(--seed-dimension-x8)), calc(70svh * 9 / 16));
+  display: grid;
+  justify-items: start;
+  gap: var(--seed-dimension-x3);
+  color: var(--seed-color-fg-neutral);
+}
+.videoHead {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--seed-dimension-x3);
+  padding-bottom: var(--seed-dimension-x2);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.videoTitle {
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-bold);
+}
+.videoFrame {
+  position: relative;
+  justify-self: center;
+  width: var(--vw);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--seed-radius-r5);
+  overflow: hidden;
+  background: var(--bl-device-frame); /* token-exception: E10 별칭 */
+}
+.videoEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.videoCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.videoCenter > * {
+  pointer-events: auto;
+}
+.videoToggle[data-dim] {
+  opacity: 0.5;
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.videoToggle[data-dim]:hover,
+.videoToggle[data-dim]:focus-visible {
+  opacity: 1;
+}
+.videoLoading {
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x16);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-overlay);
+}
+.videoSound {
+  position: absolute;
+  right: var(--seed-dimension-x3);
+  bottom: var(--seed-dimension-x3);
+}
+.videoError {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x4);
+  background: var(--seed-color-bg-overlay);
+  text-align: center;
+  font-weight: var(--seed-font-weight-bold);
+}
+.videoCaption {
+  justify-self: center;
+  font-size: var(--seed-font-size-t3);
+  color: var(--seed-color-fg-neutral-muted);
+}
+.transcript {
+  width: 100%;
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.transcript :global(.seed-accordion__suffixIcon) svg {
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x5);
+}
+.transcriptList {
+  display: grid;
+  gap: var(--seed-dimension-x1);
+  padding: 0 0 var(--seed-dimension-x4);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  color: var(--seed-color-fg-neutral-muted);
+}
+@media (min-width: 1024px) {
+  .video {
+    --vw: min(calc(80svh * 9 / 16), calc(var(--seed-dimension-x16) * 6.25));
+    grid-template-columns: 5fr 1fr 6fr;
+    grid-template-areas:
+      "head . frame"
+      "cap . frame"
+      "tr . frame";
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .videoHead {
+    grid-area: head;
+  }
+}
+@media (min-width: 1024px) {
+  .videoCaption {
+    grid-area: cap;
+    justify-self: start;
+  }
+}
+@media (min-width: 1024px) {
+  .transcript {
+    grid-area: tr;
+  }
+}
+@media (min-width: 1024px) {
+  .videoFrame {
+    grid-area: frame;
+  }
+}
+.toTop {
+  position: fixed;
+  right: var(--seed-dimension-x4);
+  bottom: calc(env(safe-area-inset-bottom) + var(--seed-dimension-x4));
+  z-index: var(--bl-z-floating); /* token-exception: E8 */
+  border-radius: var(--seed-radius-full);
+  box-shadow: var(--seed-shadow-s2);
+  opacity: 0;
+  translate: 0 var(--seed-dimension-x2);
+  pointer-events: none;
+  transition:
+    opacity var(--seed-duration-d3) var(--seed-timing-function-exit),
+    translate var(--seed-duration-d3) var(--seed-timing-function-exit);
+}
+.toTop[data-show] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition:
+    opacity var(--seed-duration-d5) var(--seed-timing-function-enter),
+    translate var(--seed-duration-d5) var(--seed-timing-function-enter);
+}
+.toTop :global(.seed-action-button) {
+  border-radius: var(--seed-radius-full);
+}
+@media (min-width: 768px) {
+  .toTop {
+    right: var(--seed-dimension-x6);
+    bottom: calc(env(safe-area-inset-bottom) + var(--seed-dimension-x6));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toTop,
+  .toTop[data-show] {
+    translate: 0 0;
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
+
+/* r3 (2026-12-01) — 재생 중 일시정지 단추는 가운데가 아니라 왼쪽 아래 구석 (영상 속 앱 화면 · 자막을 가리지 않게 · 오른쪽 아래 「소리 켜기」와 짝) · 재생 전 · 끝난 뒤는 가운데 그대로 */
+.videoFrame[data-state="playing"] .videoCenter {
+  place-items: end start;
+  padding: var(--seed-dimension-x3);
+}
+.videoFrame[data-state="playing"] .videoToggle[data-dim] {
+  opacity: 0.85;
+}

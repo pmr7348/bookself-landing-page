@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="580" viewBox="0 0 400 580">
+<defs><linearGradient id="bind" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+
+<rect width="400" height="580" fill="#F28C38"/>
+<path d="M200 252 C 160 236, 100 232, 52 240 L 52 452 C 100 444, 160 448, 200 466 Z" fill="#FFF4E0"/>
+<path d="M200 252 C 240 236, 300 232, 348 240 L 348 452 C 300 444, 240 448, 200 466 Z" fill="#F6E6CC"/>
+<g fill="#2A2D31" fill-opacity=".2"><rect x="76" y="284" width="100" height="7" rx="3.5"/><rect x="76" y="312" width="100" height="7" rx="3.5"/><rect x="76" y="340" width="100" height="7" rx="3.5"/><rect x="76" y="368" width="54" height="7" rx="3.5"/></g>
+<g fill="#2A2D31" fill-opacity=".45"><circle cx="142" cy="371.5" r="3.5"/><circle cx="156" cy="371.5" r="3.5"/><circle cx="170" cy="371.5" r="3.5"/></g>
+<path d="M286 230 h 26 v 104 l -13 -12 l -13 12 Z" fill="#2E5E4E"/>
+<text x="36" y="96" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="40" font-weight="800" fill="#2A2D31" letter-spacing="-1">읽다가 멈춘</text>
+<text x="36" y="146" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="40" font-weight="800" fill="#2A2D31" letter-spacing="-1">문장들</text>
+<text x="38" y="520" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="400" fill="#4A2E14">임도윤 지음</text>
+<text x="38" y="550" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="400" fill="#7A4A1E" letter-spacing="2">나지막</text>
+<rect x="0" y="0" width="16" height="580" fill="url(#bind)"/>
+<rect x="16" y="0" width="1.5" height="580" fill="#fff" fill-opacity=".12"/>
+</svg>

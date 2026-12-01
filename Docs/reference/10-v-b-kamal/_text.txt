@@ -1,0 +1,147 @@
+Skip to content
+You
+KAMAL'S FOLIO
+Work
+Sites
+Open source
+Motion
+UX
+Brand
+Identity
+Index
+Rooms
+Wins
+Circles
+Contact
+Let's build
+Product designer
+Founder
+Kotlin, when needed
+Srinivas · co-founder
+Mentor
+✦ AI product builder
+Kamaljust now
+
+Shipping ZenMode OS v3.1.
+
+Srinivas2 min ago
+
+Merged PR #33. Gold screen is live.
+
+Kamalraaj
+designs
+& ships
+from Bangalore
+LinkedIn ↗
+Kamalraaj Senthilkumar, product designer and founder:
+ta-da!
+563 × 201
+
+Product designer who ships the code too. I design things, sneak them past the "someday" pile, and actually ship them: co-founder of ZenMode OS, maker of Obspec and Build 365, and before that, founder of Licaverse.
+
+KAMAL'S LITTLE WORLD · POPULATION: ONE DESIGNER, MANY TABS
+Fresh ideas?
+✦
+Ship it,
+then sip ☕
+Quiet the
+noise.
+SCROLL
+
+Hi, I'm Kamal 👋 I make things people actually keep 👀 an Android launcher 
+ZenMode OS with a thousand homes 🏠 a Figma plugin 
+Obspec that talks to Obsidian 💎 and a workspace 
+Build 365 built to ship the launcher 🚀 seven lines of 
+Open source anyone can ride 🚇 and before all that, the learning ecosystem I founded 
+Licaverse 🎓 Nineteen national placements 🏆 one Product Hunt #1 🐱 two burnouts 🔥 and one lesson 🧘
+
+POKE THE WORK
+COUNT THE TROPHIES
+FLIP THROUGH FOLIO VOL. 01
+Receipts, not vibes.
+Small brag, big smile. Every line checks out.
+next receipt: YC? 👀
+CERTIFIED LEGIT · PINKY PROMISE ·
+LAUNCH YEAR
+2026
+the year it all clicked
+🏆 RECOGNITION
+Product Hunt #1 Open Source
+FOSS Hack 2026 top 10%
+Config India 2026
+🚀 BACKED BY
+Anthropic Claude for Startups
+Microsoft for Startups
+WTFund top 8%
+👑 TITLES
+Design Forge'25 national winner
+Figma Fusion, Dakshaa T25
+System Sense, Dakshaa T26
+Figma
+Kotlin
+Jetpack Compose
+Obsidian
+TypeScript
+Three.js
+Claude Code
+PostHog
+Python
+Framer
+Notion
+pen & paper
+Figma
+Kotlin
+Jetpack Compose
+Obsidian
+TypeScript
+Three.js
+Claude Code
+PostHog
+Python
+Framer
+Notion
+pen & paper
+02.4
+MOTION REEL · RECORDED LIVE, ZERO MOCKUPS
+Things that wiggle.
+
+Six clips, recorded straight off the live sites and a running build of the launcher, then three components running live. Scroll to scrub the reel; click a clip to open it.
+
+justkamal07.github.io/uki-ai
+Clip 01 · Scroll-lit hero
+Uki AI
+A sparkle that lights up as you scroll, then scores your frame.
+Clip 02 · App · check-in
+ZenMode OS
+Daily check-in slides into Zen Gold.
+Clip 03 · App · search
+One bar, glowing
+Search everything, with a ring that breathes.
+zenmodeos.com
+Clip 04 · Landing page
+zenmodeos.com
+Particles, review walls and one number that can go up.
+justkamal07.github.io/zenmode-changelog
+Clip 05 · Release timeline
+ZenMode changelog
+A scrubbable timeline of every release.
+justkamal07.github.io/obspec/guide
+Clip 06 · Docs that move
+Obspec guide
+Step-by-step, with the real plugin on screen.
+இதில் எழுதும்
+Slack
+Message #general
+Auto
+பேசுங்கள்: தமிழ், Tanglish, English…
+⌃⌃
+↵
+இட
+esc
+ரத்து
+✕
+இடு
+Clip 07 · Live component
+Mozhi
+The dictation pill: it listens, writes the Tamil and drops it into Slack.
+Lica says..

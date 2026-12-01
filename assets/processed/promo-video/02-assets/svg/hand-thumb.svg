@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="760" viewBox="0 0 420 760">
+  <!-- 손 (앞층) — 책 앞으로 감싸는 엄지. hand-back.svg 와 같은 좌표계로 겹친다 -->
+  <rect x="58" y="246" width="66" height="168" rx="33" transform="rotate(-28 91 330)" fill="#F2C4A0"/>
+  <rect x="58" y="246" width="66" height="60" rx="30" transform="rotate(-28 91 330)" fill="#F7D3B4"/>
+  <rect x="72" y="262" width="26" height="18" rx="9" transform="rotate(-28 91 330)" fill="#FFFFFF" opacity=".4"/>
+  <path d="M120 380 q40 18 86 6" stroke="#E0A882" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>
